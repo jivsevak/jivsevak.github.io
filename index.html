@@ -72,8 +72,8 @@
             color: #0f172a;
         }
         .nav-logo-lock {
-            width: 46px !important; height: 46px !important;
-            min-width: 46px !important; max-width: 46px !important;
+            width: 44px !important; height: 44px !important;
+            min-width: 44px !important; max-width: 44px !important;
             object-fit: cover; border-radius: 9999px;
         }
         @media (min-width: 640px) {
@@ -111,7 +111,7 @@
 </head>
 <body class="antialiased selection:bg-[#066699] selection:text-white">
 
-    <!-- 1. TOP MARQUEE & 3-LANGUAGE STICKY HEADER + LIVE VISITOR COUNTER -->
+    <!-- 1. TOP MARQUEE & 3-LANGUAGE STICKY HEADER (GU / HI / EN) + LIVE VISITOR COUNTER -->
     <div class="bg-[#033552] text-white py-2 border-b border-[#0a82c2]/40 marquee-wrapper">
         <div class="marquee-content text-xs sm:text-sm font-bold tracking-wide items-center">
             <span class="mx-4 text-amber-300">🐾 "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે!"</span>
@@ -128,31 +128,31 @@
     </div>
 
     <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 border-b-2 border-[#066699]/20 w-full">
-        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex justify-between items-center gap-2">
+        <div class="max-w-7xl mx-auto px-2.5 sm:px-5 py-2 flex justify-between items-center gap-1.5">
             
-            <a href="#home" class="flex items-center gap-2.5 min-w-0 flex-1">
+            <a href="#home" class="flex items-center gap-2 min-w-0 flex-1">
                 <img src="jivsevaklogo.jpg" 
                      onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=JS&background=066699&color=fff&size=128&bold=true';" 
                      alt="JivSevak Logo" class="nav-logo-lock shadow-md border-2 border-[#066699] flex-shrink-0">
                 <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span data-i18n="brand_name" class="text-base sm:text-xl font-black text-[#066699] leading-tight truncate">જીવસેવક પરિવાર</span>
-                        <span id="liveVisitorPill" class="bg-emerald-50 text-emerald-800 border border-emerald-300 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span data-i18n="brand_name" class="text-sm sm:text-xl font-black text-[#066699] leading-tight truncate">જીવસેવક પરિવાર</span>
+                        <span id="liveVisitorPill" class="bg-emerald-50 text-emerald-800 border border-emerald-300 text-[10px] sm:text-[11px] font-extrabold px-1.5 py-0.5 rounded-full inline-flex items-center gap-1">
                             <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
                             👁️ <span id="visitorCountText">1,250+</span>
                         </span>
                     </div>
-                    <span data-i18n="brand_tagline" class="text-[11px] text-slate-600 font-bold block truncate">
-                        🙏 સેવા • 🏛️ ટ્રસ્ટ નેટવર્ક • 💼 બિઝનેસ • 🎓 સ્ટુડન્ટ • 💪 હેલ્થ
+                    <span data-i18n="brand_tagline" class="text-[10px] sm:text-[11px] text-slate-600 font-bold block truncate">
+                        🙏 સેવા • 🏛️ ટ્રસ્ટ • 💼 બિઝનેસ • 🎓 સ્ટુડન્ટ • 💪 હેલ્થ
                     </span>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2 flex-shrink-0">
-                <!-- 3-Language Switcher -->
-                <div class="flex items-center bg-[#e6f3fa] p-1 rounded-full border border-[#066699]/30 text-[11px] sm:text-xs font-extrabold">
-                    <button onclick="setLanguage('gu')" id="btn-gu" class="lang-btn active px-2 py-1 rounded-full transition">ગુજરાતી</button>
-                    <button onclick="setLanguage('hi')" id="btn-hi" class="lang-btn text-[#066699] px-2 py-1 rounded-full transition">हिंदी</button>
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                <!-- Short 3-Language Switcher: GU / HI / EN -->
+                <div class="flex items-center bg-[#e6f3fa] p-0.5 rounded-full border border-[#066699]/30 text-[10px] sm:text-xs font-black">
+                    <button onclick="setLanguage('gu')" id="btn-gu" class="lang-btn active px-2 py-1 rounded-full transition">GU</button>
+                    <button onclick="setLanguage('hi')" id="btn-hi" class="lang-btn text-[#066699] px-2 py-1 rounded-full transition">HI</button>
                     <button onclick="setLanguage('en')" id="btn-en" class="lang-btn text-[#066699] px-2 py-1 rounded-full transition">EN</button>
                 </div>
 
@@ -166,8 +166,8 @@
                 </nav>
 
                 <!-- Mobile Hamburger -->
-                <button id="menu-btn" aria-label="Menu" class="xl:hidden bg-[#e6f3fa] text-[#066699] w-10 h-10 rounded-xl flex items-center justify-center border border-[#066699]/30">
-                    <i class="fa-solid fa-bars text-lg"></i>
+                <button id="menu-btn" aria-label="Menu" class="xl:hidden bg-[#e6f3fa] text-[#066699] w-9 h-9 rounded-xl flex items-center justify-center border border-[#066699]/30">
+                    <i class="fa-solid fa-bars text-base"></i>
                 </button>
             </div>
         </div>
@@ -187,7 +187,7 @@
         </div>
     </header>
 
-    <!-- 2. HERO BANNER & 6-ZONE QUICK SHORTCUTS -->
+    <!-- 2. HERO BANNER & 6 COLORFUL ZONE BOXES -->
     <section id="home" class="hero-bg text-white py-12 sm:py-16 px-4 text-center relative overflow-hidden">
         <div class="max-w-6xl mx-auto relative z-10">
             <div class="flex justify-center mb-4">
@@ -211,31 +211,31 @@
                 <strong>JivSevak Parivar</strong> સાથે ફ્રીમાં અબોલ જીવોની સેવા કરો, તમારા શહેરના <strong>ટ્રસ્ટ & FB/Insta સેવા ક્રિએટર્સ</strong> સાથે જોડાવો અને <strong>JivSevak Development</strong> દ્વારા નોમિનલ ચાર્જમાં નવો બિઝનેસ (Name, Logo, Website, App), સ્ટુડન્ટ સપોર્ટ અને ડેઈલી મોટિવેશન-હેલ્થ માર્ગદર્શન મેળવો.
             </p>
 
-            <!-- 6-Zone Quick Shortcuts -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 max-w-5xl mx-auto mb-4 text-xs font-extrabold">
-                <a href="volunteer.html" class="bg-amber-400 text-slate-950 p-3 rounded-2xl shadow hover:bg-amber-300 transition flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-id-card text-lg"></i><span>Volunteer ID</span>
+            <!-- 6-Zone Quick Shortcuts (Vibrant Distinct Colorful Boxes) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 max-w-5xl mx-auto mb-4 text-xs font-black">
+                <a href="volunteer.html" class="bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 p-3.5 rounded-2xl shadow-lg hover:scale-[1.03] transition flex flex-col items-center gap-1.5 border border-amber-200">
+                    <i class="fa-solid fa-id-card text-xl"></i><span>Volunteer ID</span>
                 </a>
-                <a href="trust-register.html" class="bg-rose-600 text-white border border-rose-300/50 p-3 rounded-2xl shadow hover:bg-rose-700 transition flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-building-ngo text-lg"></i><span>Trust / 24x7 Reg.</span>
+                <a href="trust-register.html" class="bg-gradient-to-br from-rose-500 to-red-700 text-white p-3.5 rounded-2xl shadow-lg hover:scale-[1.03] transition flex flex-col items-center gap-1.5 border border-rose-300">
+                    <i class="fa-solid fa-building-ngo text-xl"></i><span>Trust / 24x7 Reg.</span>
                 </a>
-                <a href="#biz-zone" class="bg-slate-900 text-amber-300 border border-amber-400/50 p-3 rounded-2xl shadow hover:bg-slate-800 transition flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-briefcase text-lg"></i><span>Business Hub</span>
+                <a href="#biz-zone" class="bg-gradient-to-br from-slate-900 to-slate-800 text-amber-300 p-3.5 rounded-2xl shadow-lg hover:scale-[1.03] transition flex flex-col items-center gap-1.5 border border-amber-400">
+                    <i class="fa-solid fa-briefcase text-xl"></i><span>Business Hub</span>
                 </a>
-                <a href="#trust-zone" class="bg-white/15 backdrop-blur text-white border border-white/30 p-3 rounded-2xl shadow hover:bg-white/25 transition flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-hand-holding-heart text-lg text-amber-300"></i><span>Trust Digital</span>
+                <a href="#trust-zone" class="bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white p-3.5 rounded-2xl shadow-lg hover:scale-[1.03] transition flex flex-col items-center gap-1.5 border border-purple-300">
+                    <i class="fa-solid fa-hand-holding-heart text-xl"></i><span>Trust Digital</span>
                 </a>
-                <a href="#student-zone" class="bg-white/15 backdrop-blur text-white border border-white/30 p-3 rounded-2xl shadow hover:bg-white/25 transition flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-graduation-cap text-lg text-cyan-300"></i><span>Student Support</span>
+                <a href="#student-zone" class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-3.5 rounded-2xl shadow-lg hover:scale-[1.03] transition flex flex-col items-center gap-1.5 border border-sky-300">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i><span>Student Support</span>
                 </a>
-                <a href="#motivation-health" class="bg-white/15 backdrop-blur text-white border border-white/30 p-3 rounded-2xl shadow hover:bg-white/25 transition flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-fire-flame-curved text-lg text-emerald-300"></i><span>Motivation & Health</span>
+                <a href="#motivation-health" class="bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-3.5 rounded-2xl shadow-lg hover:scale-[1.03] transition flex flex-col items-center gap-1.5 border border-emerald-300">
+                    <i class="fa-solid fa-fire-flame-curved text-xl"></i><span>Motivation & Health</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 3. LIVE 3-PLATFORM STATS BAR (39,500+ FAMILY) -->
+    <!-- 3. LIVE 3-PLATFORM STATS BAR (કુલ પરિવાર 100K+) -->
     <section class="bg-[#044a70] text-white py-6 border-y-4 border-amber-400">
         <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
             <a href="https://www.facebook.com/jivsevak/?hl=en" target="_blank" class="p-3 bg-[#033552]/90 hover:bg-[#033552] rounded-2xl border border-sky-400/30 transition block">
@@ -255,7 +255,7 @@
             </a>
             <div class="p-3 bg-[#033552]/90 rounded-2xl border border-emerald-400/30">
                 <div class="text-xs text-emerald-300 font-bold"><i class="fa-solid fa-earth-americas mr-1"></i> કુલ પરિવાર</div>
-                <div class="text-2xl sm:text-3xl font-black text-amber-300">39,500+</div>
+                <div class="text-2xl sm:text-3xl font-black text-amber-300">100K+</div>
                 <div class="text-[11px] text-sky-100 font-bold">World-Wide જીવસેવકો</div>
             </div>
         </div>
@@ -620,7 +620,7 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Trust & Creator Cards Grid (Personal Number Hidden) -->
+                <!-- Dynamic Trust & Creator Cards Grid (Admin-Only Delete PIN Protected) -->
                 <div id="trustDirectoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
 
@@ -736,7 +736,7 @@
                         <div class="flex flex-wrap gap-2 text-xs font-bold pt-1">
                             <span class="bg-white/15 px-3 py-1 rounded-full">✔ Trust Website & Logo</span>
                             <span class="bg-white/15 px-3 py-1 rounded-full">✔ Auto Volunteer ID Page</span>
-                            <span class="bg-white/15 px-3 py-1 rounded-full">✔ 39.5K+ Network Promotion</span>
+                            <span class="bg-white/15 px-3 py-1 rounded-full">✔ 100K+ Network Promotion</span>
                         </div>
                     </div>
                     <div class="lg:col-span-5 bg-white text-slate-900 p-5 rounded-2xl shadow-xl">
@@ -829,7 +829,6 @@
             </div>
 
             <!-- Interactive Daily Motivation Booster Card -->
-            <!-- Interactive Daily Motivation Booster Card -->
             <div class="bg-white/10 backdrop-blur-md border-2 border-amber-400/60 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto mb-12 text-center shadow-2xl">
                 <div class="text-xs font-black uppercase tracking-wider text-amber-300 mb-2">⚡ આજનો પ્રેરણાદાયી વિચાર (Daily Passion Booster)</div>
                 <p id="dailyQuoteText" class="text-lg sm:text-2xl font-black text-white leading-relaxed mb-5">
@@ -874,13 +873,11 @@
         </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- 12. ZONE 9: LIVE 3-PLATFORM SOCIAL MEDIA SHOWCASE (IG 16.3K, FB 23K, YT)  -->
-    <!-- ========================================================================= -->
+    <!-- 12. ZONE 9: LIVE 3-PLATFORM SOCIAL MEDIA SHOWCASE (IG 16.3K, FB 23K, YT) -->
     <section id="social" class="py-14 sm:py-20 bg-[#f4f9fc] px-4 border-b border-slate-200">
         <div class="max-w-6xl mx-auto text-center">
             <span class="bg-[#e6f3fa] text-[#066699] font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full uppercase inline-block border border-[#066699]/30">
-                📱 અમારા ત્રણેય ઓફિશિયલ સોશિયલ એકાઉન્ટ્સ (39,500+ પરિવાર)
+                📱 અમારા ત્રણેય ઓફિશિયલ સોશિયલ એકાઉન્ટ્સ (100K+ પરિવાર)
             </span>
             <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-3">
                 Instagram, Facebook અને YouTube પર લાઈવ જોડાવો!
@@ -972,9 +969,7 @@
         </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- 13. ZONE 10: GENERAL JOIN JIVSEVAK FAMILY FORM & FOOTER                   -->
-    <!-- ========================================================================= -->
+    <!-- 13. ZONE 10: GENERAL JOIN JIVSEVAK FAMILY FORM & FOOTER -->
     <section id="join" class="py-14 sm:py-20 bg-white px-4">
         <div class="max-w-2xl mx-auto bg-[#f4f9fc] rounded-3xl shadow-2xl p-6 sm:p-10 border-2 border-[#066699]/30">
             <div class="text-center mb-6">
@@ -1062,12 +1057,12 @@
             </div>
             
             <p class="text-[11px] text-sky-300/70 border-t border-sky-800 pt-4">
-                © 2026 JivSevak Parivar & JivSevak Development World-Wide. All Rights Reserved.
+                © 2026 JivSevak Parivar & JivSevak Development World-Wide (100K+ Family). All Rights Reserved.
             </p>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT: VISITOR COUNTER, CITY TRUST DIRECTORY, QUOTES, WHATSAPP & 3 LANGUAGES -->
+    <!-- JAVASCRIPT: VISITOR COUNTER, ADMIN-PROTECTED TRUST DIRECTORY, QUOTES, WHATSAPP & 3 LANGUAGES -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyvq-9Fn5ELzzjaVJA45smi_PDK25IZTcUo50JlBwW-xxGzaz2orbpFegL30hepmi8/exec";
         const ADMIN_WHATSAPP = "917874637877";
@@ -1092,7 +1087,7 @@
         }
         trackSiteVisit();
 
-        // 2. City-Wise Trusts, 24x7 Seva & FB/Insta Creators Directory (Admin Number Hidden)
+        // 2. City-Wise Trusts, 24x7 Seva & FB/Insta Creators Directory (Admin Number Hidden + Admin-Only Delete)
         let allTrustsData = [];
 
         async function loadTrustDirectory() {
@@ -1152,7 +1147,12 @@
                         <div>
                             <div class="flex justify-between items-center gap-2 mb-2">
                                 <span class="${badgeColor} text-[11px] font-black px-2.5 py-0.5 rounded-full">${item.category}</span>
-                                <span class="text-[11px] font-extrabold text-slate-500">${item.id}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-extrabold text-slate-500">${item.id}</span>
+                                    <button onclick="adminDeleteTrust('${item.id}', '${String(item.name).replace(/'/g, '')}')" title="Admin Delete" class="text-slate-400 hover:text-red-600 text-xs px-1.5 py-0.5 rounded transition">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
                             </div>
                             <h4 class="text-lg font-black text-slate-900 mb-1">${item.name}</h4>
                             <div class="text-xs font-bold text-[#066699] mb-2">
@@ -1188,6 +1188,24 @@
                 return matchText && matchCat;
             });
             renderTrustCards(filtered);
+        }
+
+        // Admin-Only Delete Function (Secret PIN: 787463)
+        async function adminDeleteTrust(id, name) {
+            const pin = prompt(`🔐 Admin Only: "${name}" (${id}) ને ડિલીટ કરવા તમારો સિક્રેટ PIN નાખો:`);
+            if (!pin) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=deleteTrust&id=${encodeURIComponent(id)}&pin=${encodeURIComponent(pin.trim())}`);
+                const data = await res.json();
+                if (data.status === "deleted") {
+                    alert("✅ એન્ટ્રી સફળતાપૂર્વક ડિલીટ થઈ ગઈ છે!");
+                    loadTrustDirectory();
+                } else {
+                    alert("❌ ખોટો PIN! ફક્ત Admin જ ડિલીટ કરી શકે છે.");
+                }
+            } catch (e) {
+                alert("⚠️ નેટવર્ક એરર, ફરી પ્રયત્ન કરો.");
+            }
         }
 
         loadTrustDirectory();
@@ -1236,11 +1254,11 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        // 6. Complete 3-Language Switcher (Gujarati, Hindi, English)
+        // 6. Complete 3-Language Switcher (GU / HI / EN)
         const translations = {
             gu: {
                 brand_name: "જીવસેવક પરિવાર",
-                brand_tagline: "🙏 સેવા • 🏛️ ટ્રસ્ટ નેટવર્ક • 💼 બિઝનેસ • 🎓 સ્ટુડન્ટ • 💪 હેલ્થ",
+                brand_tagline: "🙏 સેવા • 🏛️ ટ્રસ્ટ • 💼 બિઝનેસ • 🎓 સ્ટુડન્ટ • 💪 હેલ્થ",
                 nav_home: "🏠 મુખ્ય પૃષ્ઠ",
                 nav_trust_reg: "🏛️ Trust Register",
                 nav_biz: "💼 બિઝનેસ",
@@ -1265,7 +1283,7 @@
             },
             hi: {
                 brand_name: "जीवसेवक परिवार",
-                brand_tagline: "🙏 सेवा • 🏛️ ट्रस्ट नेटवर्क • 💼 बिज़नेस • 🎓 स्टूडेंट • 💪 हेल्थ",
+                brand_tagline: "🙏 सेवा • 🏛️ ट्रस्ट • 💼 बिज़नेस • 🎓 स्टूडेंट • 💪 हेल्थ",
                 nav_home: "🏠 मुख्य पृष्ठ",
                 nav_trust_reg: "🏛️ Trust Register",
                 nav_biz: "💼 बिज़नेस",
@@ -1290,7 +1308,7 @@
             },
             en: {
                 brand_name: "JivSevak Family",
-                brand_tagline: "🙏 Seva • 🏛️ Trust Network • 💼 Business • 🎓 Student • 💪 Health",
+                brand_tagline: "🙏 Seva • 🏛️ Trusts • 💼 Business • 🎓 Student • 💪 Health",
                 nav_home: "🏠 Home",
                 nav_trust_reg: "🏛️ Trust Register",
                 nav_biz: "💼 Business",
