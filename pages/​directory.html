@@ -1,1 +1,93 @@
 
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ગૌશાળા, ડોગ સેવા &amp; જીવસેવક ડિરેક્ટરી | JivSevak Family</title>
+  <meta name="description" content="ગાંધીનગર, અમદાવાદ અને ગુજરાતની ગૌશાળાઓ, ડોગ કેર સેન્ટર્સ, ટ્રસ્ટ્સ અને પ્રમાણિત જીવસેવકોનું લાઈવ લિસ્ટ." />
+
+  <!-- Gujarati Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Existing Main CSS + New Directory CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/directory.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="dir-header">
+    <h1>📂 JivSevak ડિરેક્ટરી (ગૌશાળા &amp; સેવાભાવી નેટવર્ક)</h1>
+    <nav class="dir-nav">
+      <a href="../index.html">🏠 હોમપેજ</a>
+      <a href="poster-maker.html">🎨 પોસ્ટર મેકર</a>
+      <a href="gallery.html">🖼️ ગેલેરી</a>
+      <a href="trust-register.html">➕ રજીસ્ટ્રેશન</a>
+    </nav>
+  </header>
+
+  <main class="dir-container">
+    <!-- Filter & Search Bar -->
+    <section class="filter-box">
+      <div class="filter-group">
+        <label for="searchInput">🔍 નામ, ટ્રસ્ટ કે શહેર શોધો</label>
+        <input type="text" id="searchInput" placeholder="દા.ત. ગાંધીનગર ગૌશાળા, Dog Care, JS-100001..." />
+      </div>
+
+      <div class="filter-group">
+        <label for="categoryFilter">કેટેગરી પસંદ કરો</label>
+        <select id="categoryFilter">
+          <option value="all">બધી કેટેગરી (All)</option>
+          <option value="Gauseva">🐄 ગૌસેવા (Gaushala)</option>
+          <option value="Dog Care">🐾 ડોગ કેર (Dog Care)</option>
+          <option value="Bird Seva">🕊️ પક્ષી &amp; વાનર સેવા</option>
+          <option value="Trust">🏛️ ટ્રસ્ટ / સંસ્થા</option>
+          <option value="Jivsevak">🙏 જીવસેવક સભ્ય (ID)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="cityFilter">શહેર / વિસ્તાર</label>
+        <select id="cityFilter">
+          <option value="all">બધા શહેર (All Cities)</option>
+        </select>
+      </div>
+
+      <a href="trust-register.html" class="btn-register-cta">➕ તમારી સંસ્થા / ID જોડો</a>
+    </section>
+
+    <!-- Results Count -->
+    <div class="dir-stats">
+      <span id="resultCount">કુલ પરિણામ: 0</span>
+      <span>✔ બધી એન્ટ્રી એડમિન દ્વારા ચકાસાયેલ (Verified by JivSevak)</span>
+    </div>
+
+    <!-- Loading / Empty Message -->
+    <div id="dirState" class="dir-state">લોડ થઈ રહ્યું છે...</div>
+
+    <!-- Cards Grid -->
+    <section id="directoryGrid" class="dir-grid"></section>
+  </main>
+
+  <!-- Detail Popup Modal -->
+  <div id="detailModal" class="dir-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dir-modal-content">
+      <button type="button" id="modalCloseBtn" class="modal-close" aria-label="બંધ કરો">✕</button>
+      <img id="modalImg" class="modal-img" src="../assets/images/jivsevak-og-banner.png" alt="JivSevak Profile" />
+      <div class="modal-body">
+        <span id="modalId" class="modal-id-badge">JivSevak ID: -</span>
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <div id="modalInfo" class="modal-info-list"></div>
+        <div id="modalSocials" class="modal-social-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Config + Directory JS -->
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/directory.js"></script>
+</body>
+</html>
