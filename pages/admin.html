@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>એડમિન કંટ્રોલ પેનલ | JivSevak Family</title>
+
+  <!-- Gujarati Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Admin CSS -->
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="adm-header">
+    <h1>🔐 JivSevak Admin Panel</h1>
+    <nav class="adm-nav">
+      <a href="../index.html">🏠 હોમપેજ</a>
+      <a href="directory.html">📂 ડિરેક્ટરી</a>
+      <a href="poster-maker.html">🎨 પોસ્ટર મેકર</a>
+      <button type="button" id="logoutBtn" class="btn-logout hidden">🚪 લોગઆઉટ</button>
+    </nav>
+  </header>
+
+  <!-- Login Section -->
+  <section id="loginSection" class="login-wrap">
+    <div class="login-card">
+      <h2>એડમિન લોગિન</h2>
+      <p>કંટ્રોલ પેનલ ખોલવા માટે તમારો એડમિન પાસવર્ડ નાખો.</p>
+      <div id="loginMsg" class="adm-msg"></div>
+      <form id="loginForm">
+        <input type="password" id="adminPassInput" placeholder="પાસવર્ડ નાખો..." required />
+        <button type="submit" class="btn-adm-primary" style="width:100%;">🔓 લોગિન કરો</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard Section -->
+  <main id="dashboardSection" class="adm-container hidden">
+    <!-- Tabs -->
+    <div class="adm-tabs">
+      <button type="button" class="adm-tab-btn active" data-tab="tabDirectory">📋 ડિરેક્ટરી એપ્રુવલ</button>
+      <button type="button" class="adm-tab-btn" data-tab="tabAddNew">➕ નવી ગૌશાળા / ID ઉમેરો</button>
+      <button type="button" class="adm-tab-btn" data-tab="tabSettings">⚙️ ફોલોઅર્સ &amp; સેટિંગ્સ</button>
+    </div>
+
+    <!-- Tab 1: Directory Approval Table -->
+    <section id="tabDirectory" class="adm-card adm-tab-panel">
+      <h2>📋 આવેલા રજીસ્ટ્રેશન અને લાઈવ લિસ્ટ</h2>
+      <div id="dirMsg" class="adm-msg"></div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>કેટેગરી</th>
+              <th>નામ / ટ્રસ્ટ</th>
+              <th>શહેર / ફોલોઅર્સ</th>
+              <th>સ્ટેટસ</th>
+              <th>એક્શન</th>
+            </tr>
+          </thead>
+          <tbody id="adminDirBody">
+            <tr>
+              <td colspan="6" style="text-align:center;">લોડ થઈ રહ્યું છે...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Add New Entry Directly -->
+    <section id="tabAddNew" class="adm-card adm-tab-panel hidden">
+      <h2>➕ સીધી નવી ગૌશાળા / ડોગ કેર / જીવસેવક ઉમેરો (Auto-Approved)</h2>
+      <div id="addMsg" class="adm-msg"></div>
+      <form id="addEntryForm">
+        <div class="adm-form-grid">
+          <div class="adm-group">
+            <label for="admCat">કેટેગરી</label>
+            <select id="admCat" required>
+              <option value="Gauseva">🐄 ગૌસેવા (Gaushala)</option>
+              <option value="Dog Care">🐾 ડોગ કેર (Dog Care)</option>
+              <option value="Bird Seva">🕊️ પક્ષી &amp; વાનર સેવા</option>
+              <option value="Trust">🏛️ ટ્રસ્ટ / સંસ્થા</option>
+              <option value="Jivsevak">🙏 જીવસેવક સભ્ય (ID)</option>
+            </select>
+          </div>
+          <div class="adm-group">
+            <label for="admName">સંસ્થા / જીવસેવકનું નામ *</label>
+            <input type="text" id="admName" placeholder="દા.ત. શ્રી ગાંધીનગર ગૌશાળા" required />
+          </div>
+          <div class="adm-group">
+            <label for="admCity">શહેર / ગામ *</label>
+            <input type="text" id="admCity" placeholder="દા.ત. ગાંધીનગર" required />
+          </div>
+          <div class="adm-group">
+            <label for="admTrust">ટ્રસ્ટનું નામ (Optional)</label>
+            <input type="text" id="admTrust" placeholder="દા.ત. ગૌસેવા ટ્રસ્ટ" />
+          </div>
+          <div class="adm-group">
+            <label for="admFollowers">ફોલોઅર્સ / જીવોની સંખ્યા</label>
+            <input type="text" id="admFollowers" placeholder="દા.ત. 12K+ અથવા 250 ગાય" />
+          </div>
+          <div class="adm-group">
+            <label for="admPhoto">ફોટો / બેનર URL</label>
+            <input type="url" id="admPhoto" placeholder="https://..." />
+          </div>
+          <div class="adm-group">
+            <label for="admInsta">Instagram લિંક</label>
+            <input type="url" id="admInsta" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="adm-group">
+            <label for="admFb">Facebook લિંક</label>
+            <input type="url" id="admFb" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="adm-group">
+            <label for="admYt">YouTube લિંક</label>
+            <input type="url" id="admYt" placeholder="https://youtube.com/..." />
+          </div>
+        </div>
+        <div class="adm-group">
+          <label for="admActivity">સેવા / એક્ટિવિટીની વિગત</label>
+          <textarea id="admActivity" rows="3" placeholder="અહીં શું સેવા થાય છે તે લખો..."></textarea>
+        </div>
+        <button type="submit" class="btn-adm-primary">💾 સેવ અને લાઈવ કરો</button>
+      </form>
+    </section>
+
+    <!-- Tab 3: Site Settings -->
+    <section id="tabSettings" class="adm-card adm-tab-panel hidden">
+      <h2>⚙️ લાઈવ ફોલોઅર્સ કાઉન્ટર &amp; આજનો વિચાર</h2>
+      <div id="setMsg" class="adm-msg"></div>
+      <form id="settingsForm">
+        <div class="adm-form-grid">
+          <div class="adm-group">
+            <label for="setInsta">Instagram ફોલોઅર્સ</label>
+            <input type="text" id="setInsta" placeholder="દા.ત. 17K+" />
+          </div>
+          <div class="adm-group">
+            <label for="setFb">Facebook ફોલોઅર્સ</label>
+            <input type="text" id="setFb" placeholder="દા.ત. 11K+" />
+          </div>
+          <div class="adm-group">
+            <label for="setYt">YouTube સબ્સ્ક્રાઈબર્સ</label>
+            <input type="text" id="setYt" placeholder="દા.ત. 5K+" />
+          </div>
+          <div class="adm-group">
+            <label for="setPoster">આજના HD પોસ્ટરની URL</label>
+            <input type="url" id="setPoster" placeholder="https://..." />
+          </div>
+          <div class="adm-group">
+            <label for="setReel">આજની રીલ / વિડિયો URL</label>
+            <input type="url" id="setReel" placeholder="https://instagram.com/reel/..." />
+          </div>
+        </div>
+        <div class="adm-group">
+          <label for="setThought">આજનો જીવસેવા વિચાર (હોમપેજ માટે)</label>
+          <textarea id="setThought" rows="3" placeholder="આજનો સુવિચાર લખો..."></textarea>
+        </div>
+        <button type="submit" class="btn-adm-primary">💾 સેટિંગ્સ અપડેટ કરો</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Config + Admin JS -->
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
 
