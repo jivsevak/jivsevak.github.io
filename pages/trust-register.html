@@ -1,1 +1,304 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ગૌશાળા / ટ્રસ્ટ / જીવસેવક રજીસ્ટ્રેશન | JivSevak Family</title>
+  <meta name="description" content="તમારી ગૌશાળા, ડોગ કેર સેન્ટર, ટ્રસ્ટ અથવા જીવસેવક ID ને JivSevak ડિરેક્ટરીમાં મફતમાં જોડો." />
+
+  <!-- Gujarati Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css" />
+
+  <style>
+    body {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+      background: #f4f7f5;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+    .reg-header {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+    .reg-header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .reg-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reg-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .reg-container {
+      max-width: 780px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+    .reg-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+    .reg-card h2 {
+      margin: 0 0 8px;
+      color: #1b4332;
+      font-size: 1.35rem;
+    }
+    .reg-subtitle {
+      margin: 0 0 22px;
+      color: #475569;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .reg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .reg-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .reg-group {
+      margin-bottom: 16px;
+    }
+    .reg-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1b4332;
+      margin-bottom: 6px;
+    }
+    .reg-group input,
+    .reg-group select,
+    .reg-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      background: #ffffff;
+    }
+    .reg-group textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+    .btn-submit {
+      width: 100%;
+      background: #e85d04;
+      color: #ffffff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-submit:hover {
+      background: #d05100;
+    }
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .reg-msg {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .reg-msg.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .reg-msg.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="reg-header">
+    <h1>➕ JivSevak રજીસ્ટ્રેશન ફોર્મ</h1>
+    <nav class="reg-nav">
+      <a href="../index.html">🏠 હોમપેજ</a>
+      <a href="directory.html">📂 ડિરેક્ટરી</a>
+      <a href="poster-maker.html">🎨 પોસ્ટર મેકર</a>
+    </nav>
+  </header>
+
+  <main class="reg-container">
+    <section class="reg-card">
+      <h2>તમારી ગૌશાળા / ટ્રસ્ટ / જીવસેવક ID જોડો</h2>
+      <p class="reg-subtitle">
+        નીચેની વિગતો ભરીને સબમિટ કરો. અમારી એડમિન ટીમ ચકાસીને <strong>Approve</strong> કરશે, એટલે તમારું બેનર, વિગત અને <strong>Instagram / Facebook / YouTube</strong> લિંક્સ સીધી <strong>JivSevak ડિરેક્ટરી</strong> માં લાઈવ દેખાવા લાગશે.
+      </p>
+
+      <div id="regMsg" class="reg-msg"></div>
+
+      <form id="registerForm">
+        <div class="reg-grid">
+          <div class="reg-group">
+            <label for="regCat">કેટેગરી પસંદ કરો *</label>
+            <select id="regCat" required>
+              <option value="Gauseva">🐄 ગૌસેવા (Gaushala)</option>
+              <option value="Dog Care">🐾 ડોગ કેર (Dog Care)</option>
+              <option value="Bird Seva">🕊️ પક્ષી &amp; વાનર સેવા</option>
+              <option value="Trust">🏛️ ટ્રસ્ટ / સંસ્થા</option>
+              <option value="Jivsevak">🙏 જીવસેવક સભ્ય (ID)</option>
+            </select>
+          </div>
+
+          <div class="reg-group">
+            <label for="regName">સંસ્થા / ગૌશાળા / જીવસેવકનું નામ *</label>
+            <input type="text" id="regName" placeholder="દા.ત. શ્રી ગાંધીનગર ગૌશાળા" required />
+          </div>
+
+          <div class="reg-group">
+            <label for="regCity">શહેર / ગામ *</label>
+            <input type="text" id="regCity" placeholder="દા.ત. ગાંધીનગર, અમદાવાદ" required />
+          </div>
+
+          <div class="reg-group">
+            <label for="regTrust">ટ્રસ્ટનું નામ (Optional)</label>
+            <input type="text" id="regTrust" placeholder="દા.ત. ગૌસેવા ટ્રસ્ટ" />
+          </div>
+
+          <div class="reg-group">
+            <label for="regFollowers">ફોલોઅર્સ / જીવોની સંખ્યા</label>
+            <input type="text" id="regFollowers" placeholder="દા.ત. 10K+ અથવા 200 ગાય" />
+          </div>
+
+          <div class="reg-group">
+            <label for="regPhoto">ફોટો / બેનર URL (Optional)</label>
+            <input type="url" id="regPhoto" placeholder="https://..." />
+          </div>
+
+          <div class="reg-group">
+            <label for="regInsta">Instagram લિંક</label>
+            <input type="url" id="regInsta" placeholder="https://instagram.com/..." />
+          </div>
+
+          <div class="reg-group">
+            <label for="regFb">Facebook લિંક</label>
+            <input type="url" id="regFb" placeholder="https://facebook.com/..." />
+          </div>
+        </div>
+
+        <div class="reg-group">
+          <label for="regYt">YouTube લિંક (Optional)</label>
+          <input type="url" id="regYt" placeholder="https://youtube.com/..." />
+        </div>
+
+        <div class="reg-group">
+          <label for="regActivity">તમે શું સેવા / એક્ટિવિટી કરો છો? *</label>
+          <textarea id="regActivity" placeholder="રોજની સેવા, ગાય/ડોગ/પક્ષીની સંખ્યા અને સમય વિશે ટૂંકમાં લખો..." required></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">🙏 રજીસ્ટ્રેશન સબમિટ કરો</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script>
+    function getApiUrl() {
+      if (typeof JIVSEVAK_CONFIG !== "undefined" && JIVSEVAK_CONFIG.API_URL) {
+        return JIVSEVAK_CONFIG.API_URL;
+      }
+      return window.API_URL || "";
+    }
+
+    function showRegMsg(text, type) {
+      const el = document.getElementById("regMsg");
+      el.textContent = text;
+      el.className = `reg-msg ${type}`;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const apiUrl = getApiUrl();
+      const btn = document.getElementById("submitBtn");
+
+      if (!apiUrl || !apiUrl.startsWith("http")) {
+        showRegMsg("હાલ API URL સેટ નથી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.", "error");
+        return;
+      }
+
+      const payload = {
+        action: "add_directory",
+        isAdmin: false, // Pending status
+        category: document.getElementById("regCat").value,
+        name: document.getElementById("regName").value.trim(),
+        city: document.getElementById("regCity").value.trim(),
+        trustName: document.getElementById("regTrust").value.trim(),
+        followers: document.getElementById("regFollowers").value.trim(),
+        photoUrl: document.getElementById("regPhoto").value.trim(),
+        instagram: document.getElementById("regInsta").value.trim(),
+        facebook: document.getElementById("regFb").value.trim(),
+        youtube: document.getElementById("regYt").value.trim(),
+        activity: document.getElementById("regActivity").value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "સબમિટ થઈ રહ્યું છે...";
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.success) {
+          showRegMsg(`✅ તમારું રજીસ્ટ્રેશન સફળતાપૂર્વક થઈ ગયું છે! તમારો JivSevak ID: ${json.id} (Admin Approval પછી ડિરેક્ટરીમાં લાઈવ દેખાશે).`, "success");
+          document.getElementById("registerForm").reset();
+        } else {
+          showRegMsg(json.error || "સબમિટ કરવામાં ભૂલ આવી.", "error");
+        }
+      } catch (err) {
+        showRegMsg("નેટવર્ક એરર! કૃપા કરીને ફરી પ્રયાસ કરો.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🙏 રજીસ્ટ્રેશન સબમિટ કરો";
+      }
+    });
+  </script>
+</body>
+</html>
 
