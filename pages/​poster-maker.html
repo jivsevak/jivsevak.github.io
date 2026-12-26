@@ -1,1 +1,272 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HD સ્લોગન પોસ્ટર મેકર | JivSevak Family</title>
+  <meta name="description" content="જીવસેવક પરિવાર માટે રોજના HD સ્લોગન પોસ્ટર, Instagram સ્ટોરી અને Facebook પોસ્ટ બનાવો." />
+
+  <!-- Gujarati Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Existing Main CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css" />
+
+  <style>
+    body {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+      background: #f4f7f5;
+      color: #1b4332;
+      margin: 0;
+      padding: 0;
+    }
+    .pm-header {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pm-header a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .pm-header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .pm-container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .pm-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .pm-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .pm-group {
+      margin-bottom: 16px;
+    }
+    .pm-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: #1b4332;
+    }
+    .pm-group select,
+    .pm-group textarea,
+    .pm-group input[type="text"],
+    .pm-group input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    .pm-group textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+    .pm-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pm-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .pm-inline label {
+      margin: 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #bgPresets {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bg-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .pm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn-primary {
+      background: #1b4332;
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #e85d04;
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pm-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #posterCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      background: #1b4332;
+    }
+    .pm-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="pm-header">
+    <h1>🎨 JivSevak HD સ્લોગન પોસ્ટર મેકર</h1>
+    <div>
+      <a href="../index.html">🏠 હોમપેજ</a>
+      <a href="directory.html">📂 ડિરેક્ટરી</a>
+    </div>
+  </header>
+
+  <main class="pm-container">
+    <!-- Left Controls Panel -->
+    <section class="pm-card">
+      <div class="pm-group">
+        <label for="sizeSelect">1. પોસ્ટર સાઈઝ (ક્યાં મૂકવું છે?)</label>
+        <select id="sizeSelect">
+          <option value="1080x1080">Instagram / FB પોસ્ટ (1:1 • 1080×1080)</option>
+          <option value="1080x1920">Instagram / WhatsApp સ્ટોરી (9:16 • 1080×1920)</option>
+          <option value="1200x630">વેબસાઈટ બેનર / FB કવર (16:9 • 1200×630)</option>
+        </select>
+      </div>
+
+      <div class="pm-group">
+        <label>2. રેડીમેડ બેકગ્રાઉન્ડ થીમ</label>
+        <div id="bgPresets"></div>
+      </div>
+
+      <div class="pm-group">
+        <label for="bgUpload">અથવા તમારો જીવસેવાનો ફોટો અપલોડ કરો</label>
+        <input type="file" id="bgUpload" accept="image/*" />
+      </div>
+
+      <div class="pm-group">
+        <label for="overlayRange">ડાર્ક ઓવરલે (અક્ષર ચોખ્ખા દેખાય તે માટે)</label>
+        <input type="range" id="overlayRange" min="0.1" max="0.85" step="0.05" value="0.55" style="width:100%;" />
+      </div>
+
+      <div class="pm-group">
+        <label for="sloganPreset">3. રેડીમેડ સ્લોગન પસંદ કરો</label>
+        <select id="sloganPreset">
+          <option value="">-- સ્લોગન પસંદ કરો --</option>
+        </select>
+      </div>
+
+      <div class="pm-group">
+        <label for="sloganInput">તમારું સ્લોગન / વિચાર લખો</label>
+        <textarea id="sloganInput" placeholder="અહીં ગુજરાતીમાં સ્લોગન લખો..."></textarea>
+      </div>
+
+      <div class="pm-row">
+        <div class="pm-group">
+          <label for="fontSizeRange">ફોન્ટ સાઈઝ</label>
+          <input type="range" id="fontSizeRange" min="28" max="90" value="54" style="width:100%;" />
+        </div>
+        <div class="pm-group">
+          <label for="textColor">અક્ષરનો કલર</label>
+          <input type="color" id="textColor" value="#ffffff" style="width:100%; height:38px; border:none;" />
+        </div>
+      </div>
+
+      <div class="pm-row">
+        <div class="pm-group">
+          <label for="positionSelect">ટેક્સ્ટ પોઝિશન</label>
+          <select id="positionSelect">
+            <option value="top">ઉપર (Top)</option>
+            <option value="middle" selected>વચ્ચે (Center)</option>
+            <option value="bottom">નીચે (Bottom)</option>
+          </select>
+        </div>
+        <div class="pm-group">
+          <label>ઓપ્શન્સ</label>
+          <div class="pm-inline">
+            <input type="checkbox" id="boldToggle" checked />
+            <label for="boldToggle">Bold</label>
+          </div>
+          <div class="pm-inline">
+            <input type="checkbox" id="dateToggle" checked />
+            <label for="dateToggle">આજની તારીખ</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-group">
+        <label for="customFooter">નીચેની પટ્ટીમાં વધારાનું નામ (Optional)</label>
+        <input type="text" id="customFooter" placeholder="દા.ત. ગાંધીનગર | Ramdoot Infotech" />
+      </div>
+
+      <div class="pm-actions">
+        <button type="button" id="downloadBtn" class="btn-primary">⬇ HD ડાઉનલોડ</button>
+        <button type="button" id="shareBtn" class="btn-secondary">📤 શેર કરો</button>
+      </div>
+    </section>
+
+    <!-- Right Live Canvas Preview -->
+    <section class="pm-card pm-preview-wrap">
+      <canvas id="posterCanvas" width="1080" height="1080"></canvas>
+      <p class="pm-note">💡 <strong>HD ડાઉનલોડ</strong> પર ક્લિક કરીને Instagram, Facebook, સ્ટોરી અને WhatsApp પર સીધું પોસ્ટ કરો.</p>
+    </section>
+  </main>
+
+  <script src="../assets/js/poster-maker.js"></script>
+</body>
+</html>
 
