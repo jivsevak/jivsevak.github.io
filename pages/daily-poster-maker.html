@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Poster Maker | JivSevak Parivar</title>
+  <!-- Google Fonts for Gujarati, Hindi & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Gujarati:wght@500;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- html2canvas for HD Poster Download -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../assets/css/daily-poster-maker.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>🐾 JivSevak Daily Poster Maker</h1>
+      <p>jivsevak.github.io • રોજના HD પોસ્ટર અને સ્ટોરી બનાવો</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Side: Controls -->
+    <section class="controls-panel">
+      <div class="control-group">
+        <label for="sizeSelect">૧. પોસ્ટર સાઈઝ (Size Format)</label>
+        <select id="sizeSelect">
+          <option value="size-square">Instagram / FB Post (1:1 Square)</option>
+          <option value="size-portrait" selected>Instagram Feed (4:5 Portrait)</option>
+          <option value="size-story">Insta Story / Status (9:16)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="themeSelect">૨. 30 દિવસની કલર થીમ (30 Color Themes)</label>
+        <select id="themeSelect"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="borderSelect">૩. બોર્ડર સ્ટાઇલ (Border Style)</label>
+        <select id="borderSelect">
+          <option value="border-none">કોઈ બોર્ડર નહીં (None)</option>
+          <option value="border-solid">Solid Classic Border</option>
+          <option value="border-dotted">Dotted Border (ડોટેડ)</option>
+          <option value="border-dashed">Dashed Border (ડેશ્ડ)</option>
+          <option value="border-double">Double Royal Border</option>
+          <option value="border-corners" selected>Corner Colored Frame (કોર્નર ફ્રેમ)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="mainQuote">૪. મુખ્ય સ્લોગન / સુવિચાર (Hindi / Gujarati)</label>
+        <textarea id="mainQuote" rows="3">कितना यकीन है, कोई धक्का नहीं देगा..!!</textarea>
+      </div>
+
+      <div class="control-group two-col">
+        <div>
+          <label for="subQuote">૫. નીચેની લાઈન (Sub-text)</label>
+          <input type="text" id="subQuote" value="જીવસેવા એ જ સાચી માનવતા..." />
+        </div>
+        <div>
+          <label for="quoteColor">ટેક્સ્ટ કલર (Custom)</label>
+          <input type="color" id="quoteColor" value="#ffffff" />
+        </div>
+      </div>
+
+      <div class="control-group two-col">
+        <div>
+          <label for="fontSizeRange">ફોન્ટ સાઈઝ: <span id="fontSizeVal">30</span>px</label>
+          <input type="range" id="fontSizeRange" min="18" max="54" value="30" />
+        </div>
+        <div>
+          <label for="overlayRange">બેકગ્રાઉન્ડ ડાર્કનેસ: <span id="overlayVal">55</span>%</label>
+          <input type="range" id="overlayRange" min="0" max="90" value="55" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>૬. ઇમેજ અને લોગો કંટ્રોલ (Images & Checkboxes)</label>
+        
+        <div class="upload-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="showBgImage" checked />
+            <span>બેકગ્રાઉન્ડ HD ફોટો રાખો</span>
+          </label>
+          <input type="file" id="bgImageInput" accept="image/*" />
+        </div>
+
+        <div class="upload-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="showCenterImage" />
+            <span>સેન્ટરમાં ફોટો રાખો (Center Image)</span>
+          </label>
+          <input type="file" id="centerImageInput" accept="image/*" />
+        </div>
+
+        <div class="upload-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="showLogo" checked />
+            <span>જીવસેવક લોગો બતાવો (Header/Footer)</span>
+          </label>
+          <input type="file" id="logoInput" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="control-group two-col">
+        <label class="checkbox-row">
+          <input type="checkbox" id="showHeader" checked />
+          <span>હેડર બતાવો</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="showFooter" checked />
+          <span>ફૂટર (Website) બતાવો</span>
+        </label>
+      </div>
+
+      <div class="action-buttons">
+        <button id="downloadBtn" class="btn btn-primary">⬇ HD ડાઉનલોડ (PNG)</button>
+        <button id="copyCaptionBtn" class="btn btn-secondary">📋 કેપ્શન કોપી કરો</button>
+        <button id="shareBtn" class="btn btn-share">📤 FB / Insta પર શેર કરો</button>
+      </div>
+    </section>
+
+    <!-- Right Side: Live Poster Preview -->
+    <section class="preview-panel">
+      <div id="posterCanvas" class="poster-canvas size-portrait border-corners">
+        <!-- Background Image Layer -->
+        <img id="bgImageLayer" class="bg-image-layer" alt="" />
+        <!-- Gradient / Color Overlay Layer -->
+        <div id="overlayLayer" class="overlay-layer"></div>
+
+        <!-- Decorative Corner Elements -->
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+
+        <!-- Poster Content -->
+        <div class="poster-content">
+          <!-- Header -->
+          <div id="posterHeader" class="poster-header">
+            <img id="logoPreview" src="../assets/images/logo.png" alt="JivSevak Logo" onerror="this.style.display='none'" />
+            <div class="brand-text">
+              <span class="brand-name">JIVSEVAK PARIVAR</span>
+              <span class="brand-tag">સેવા • શ્રદ્ધા • વિશ્વાસ</span>
+            </div>
+          </div>
+
+          <!-- Center Area (Optional Image + Slogan) -->
+          <div class="poster-center">
+            <div id="centerImageWrap" class="center-image-wrap hidden">
+              <img id="centerImageLayer" src="" alt="Center Visual" />
+            </div>
+            <div class="decorative-icon">🌿</div>
+            <h2 id="quoteDisplay" class="quote-display">कितना यकीन है, कोई धक्का नहीं देगा..!!</h2>
+            <p id="subQuoteDisplay" class="sub-quote-display">જીવસેવા એ જ સાચી માનવતા...</p>
+            <div class="divider-line">
+              <span class="line"></span>
+              <span class="handle">@jivsevak</span>
+              <span class="line"></span>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div id="posterFooter" class="poster-footer">
+            <span>🌐 jivsevak.github.io</span>
+            <span class="sep">|</span>
+            <span>જીવસેવા કરીએ • જીવ બચાવીએ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- External JS -->
+  <script src="../assets/js/daily-poster-maker.js"></script>
+</body>
+</html>
