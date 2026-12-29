@@ -2,21 +2,21 @@ const langContent = {
   gu: {
     brandName: "જીવસેવક પરિવાર",
     brandTag: "સેવા • શ્રદ્ધા • વિશ્વાસ",
-    quote: "સ્વર્ગમાં ના મળે એ સુખ તારા ધામમાં છે.\nમુસીબત ગમે તે હોય સમાધાન તારા નામમાં છે.!",
+    quote: "પ્રેમ થવો એ ભાગ્ય છે...\nપણ આ અબોલ જીવો સાથે થવો એ સૌભાગ્ય છે... 🌸",
     sub: '✨ "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે" ✨',
     footer: "જીવસેવા કરીએ • જીવ બચાવીએ"
   },
   hi: {
     brandName: "जीवसेवक परिवार",
     brandTag: "सेवा • श्रद्धा • विश्वास",
-    quote: "स्वर्ग में न मिले वह सुख तेरे धाम में है।\nमुसीबत कैसी भी हो समाधान तेरे नाम में है।!",
+    quote: "प्रेम होना भाग्य हैं...\nपर इनसे होना सौभाग्य हैं... 🌸",
     sub: '✨ "जो भी छोटी सेवा करे, वह हर व्यक्ति जीवसेवक है" ✨',
     footer: "जीवसेवा करें • जीव बचाएं"
   },
   en: {
     brandName: "JIVSEVAK PARIVAR",
     brandTag: "Seva • Shraddha • Vishwas",
-    quote: "True peace resides in selfless devotion.\nEvery challenge finds its answer in faith.!",
+    quote: "To love is a blessing...\nTo be loved by these pure souls is pure grace... 🌸",
     sub: '✨ "Whoever does even a small act of service is a JivSevak" ✨',
     footer: "Serve Lives • Save Lives"
   }
@@ -58,16 +58,16 @@ const themes30 = [
 const $ = (id) => document.getElementById(id);
 
 const posterCanvas = $("posterCanvas");
-const overlayLayer = $("overlayLayer");
 const bgImageLayer = $("bgImageLayer");
+const overlayLayer = $("overlayLayer");
 const quoteBox = $("quoteBox");
 const quoteDisplay = $("quoteDisplay");
 const subQuoteDisplay = $("subQuoteDisplay");
 const dateDisplay = $("dateDisplay");
-const brandNameDisplay = $("brandNameDisplay");
-const brandTagDisplay = $("brandTagDisplay");
-const footerTagDisplay = $("footerTagDisplay");
+const handleWrap = $("handleWrap");
+const centerImageWrap = $("centerImageWrap");
 
+// Populate 30 themes
 themes30.forEach((t, i) => {
   const opt = document.createElement("option");
   opt.value = i;
@@ -75,11 +75,81 @@ themes30.forEach((t, i) => {
   $("themeSelect").appendChild(opt);
 });
 
-const today = new Date();
-const formattedDate = today.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+// Set today's date
+const formattedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 $("dateInput").value = formattedDate;
 dateDisplay.textContent = formattedDate;
 
+// Make any element draggable inside posterCanvas (Mouse + Touch)
+function makeDraggable(el) {
+  let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+  function onStart(e) {
+    isDragging = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const canvasRect = posterCanvas.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+    el.style.transform = "none";
+    origLeft = elRect.left - canvasRect.left;
+    origTop = elRect.top - canvasRect.top;
+    el.style.left = `${origLeft}px`;
+    el.style.top = `${origTop}px`;
+    startX = clientX;
+    startY = clientY;
+  }
+
+  function onMove(e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    el.style.left = `${origLeft + (clientX - startX)}px`;
+    el.style.top = `${origTop + (clientY - startY)}px`;
+  }
+
+  function onEnd() { isDragging = false; }
+
+  el.addEventListener("mousedown", onStart);
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onEnd);
+
+  el.addEventListener("touchstart", onStart, { passive: false });
+  window.addEventListener("touchmove", onMove, { passive: false });
+  window.addEventListener("touchend", onEnd);
+}
+
+makeDraggable(quoteBox);
+makeDraggable(handleWrap);
+makeDraggable(centerImageWrap);
+
+// Reset positions
+$("resetPosBtn").addEventListener("click", () => {
+  quoteBox.style.cssText = "top: 16%; left: 50%; transform: translateX(-50%);";
+  handleWrap.style.cssText = "bottom: 14%; right: 8%; top: auto; left: auto; transform: none;";
+  centerImageWrap.style.cssText = "top: 45%; left: 50%; transform: translate(-50%, -50%);";
+  updateTextBg();
+});
+
+// Background Zoom / Pan
+function updateBgTransform() {
+  const z = $("bgZoom").value / 100;
+  const x = $("bgPosX").value;
+  const y = $("bgPosY").value;
+  $("bgZoomVal").textContent = $("bgZoom").value;
+  $("bgPosXVal").textContent = x;
+  $("bgPosYVal").textContent = y;
+  bgImageLayer.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+}
+
+$("bgZoom").addEventListener("input", updateBgTransform);
+$("bgPosX").addEventListener("input", updateBgTransform);
+$("bgPosY").addEventListener("input", updateBgTransform);
+
+// Text Box BG
 function hexToRgba(hex, alpha) {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -90,21 +160,15 @@ function hexToRgba(hex, alpha) {
 function updateTextBg() {
   if (!$("showTextBg").checked) {
     quoteBox.style.background = "transparent";
-    quoteBox.style.boxShadow = "none";
-    quoteBox.style.padding = "4px 6px";
   } else {
-    const opacity = $("textBgOpacity").value / 100;
     $("textBgOpacityVal").textContent = $("textBgOpacity").value;
-    quoteBox.style.background = hexToRgba($("textBgColor").value, opacity);
-    quoteBox.style.boxShadow = "0 6px 24px rgba(0, 0, 0, 0.35)";
-    quoteBox.style.padding = "16px 18px";
+    quoteBox.style.background = hexToRgba($("textBgColor").value, $("textBgOpacity").value / 100);
   }
 }
 
 function updateOverlay() {
-  const opacity = $("overlayRange").value / 100;
   $("overlayVal").textContent = $("overlayRange").value;
-  overlayLayer.style.background = $("showBgImage").checked ? `rgba(0, 0, 0, ${opacity})` : "rgba(0, 0, 0, 0)";
+  overlayLayer.style.background = $("showBgImage").checked ? `rgba(0, 0, 0, ${$("overlayRange").value / 100})` : "rgba(0, 0, 0, 0)";
 }
 
 function applyTheme(index) {
@@ -119,14 +183,15 @@ function applyTheme(index) {
   subQuoteDisplay.style.color = t.accent;
 }
 
+// Language Switch
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     const c = langContent[btn.dataset.lang];
-    brandNameDisplay.textContent = c.brandName;
-    brandTagDisplay.textContent = c.brandTag;
-    footerTagDisplay.textContent = c.footer;
+    $("brandNameDisplay").textContent = c.brandName;
+    $("brandTagDisplay").textContent = c.brandTag;
+    $("footerTagDisplay").textContent = c.footer;
     $("mainQuote").value = c.quote;
     quoteDisplay.textContent = c.quote;
     $("subQuote").value = c.sub;
@@ -134,34 +199,38 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
   });
 });
 
-$("sizeSelect").addEventListener("change", (e) => {
-  posterCanvas.classList.remove("size-portrait", "size-square", "size-story", "size-wide");
-  posterCanvas.classList.add(e.target.value);
+// Text Align
+document.querySelectorAll(".align-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".align-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    quoteBox.style.textAlign = btn.dataset.align;
+  });
 });
 
+// Controls Events
+$("sizeSelect").addEventListener("change", (e) => {
+  posterCanvas.className = `poster-canvas ${e.target.value} ${$("borderSelect").value}`;
+});
 $("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
-
 $("borderSelect").addEventListener("change", (e) => {
   posterCanvas.className = `poster-canvas ${$("sizeSelect").value} ${e.target.value}`;
 });
-
 $("mainQuote").addEventListener("input", (e) => (quoteDisplay.textContent = e.target.value));
 $("subQuote").addEventListener("input", (e) => (subQuoteDisplay.textContent = e.target.value));
 $("dateInput").addEventListener("input", (e) => (dateDisplay.textContent = e.target.value));
-
 $("quoteColor").addEventListener("input", (e) => (quoteDisplay.style.color = e.target.value));
 $("subQuoteColor").addEventListener("input", (e) => (subQuoteDisplay.style.color = e.target.value));
-
 $("fontSizeRange").addEventListener("input", (e) => {
   $("fontSizeVal").textContent = e.target.value;
   quoteDisplay.style.fontSize = `${e.target.value}px`;
 });
-
 $("overlayRange").addEventListener("input", updateOverlay);
 $("showTextBg").addEventListener("change", updateTextBg);
 $("textBgColor").addEventListener("input", updateTextBg);
 $("textBgOpacity").addEventListener("input", updateTextBg);
 
+// Images
 $("bgImageInput").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -185,30 +254,26 @@ $("centerImageInput").addEventListener("change", (e) => {
   reader.onload = () => {
     $("centerImageLayer").src = reader.result;
     $("showCenterImage").checked = true;
-    $("centerImageWrap").classList.remove("hidden");
+    centerImageWrap.classList.remove("hidden");
   };
   reader.readAsDataURL(file);
 });
 $("showCenterImage").addEventListener("change", () => {
-  $("centerImageWrap").classList.toggle("hidden", !$("showCenterImage").checked || !$("centerImageLayer").src);
+  centerImageWrap.classList.toggle("hidden", !$("showCenterImage").checked || !$("centerImageLayer").src);
+});
+$("centerImgSize").addEventListener("input", (e) => {
+  const sz = `${e.target.value}px`;
+  $("centerImgSizeVal").textContent = e.target.value;
+  centerImageWrap.style.width = sz;
+  centerImageWrap.style.height = sz;
 });
 
-$("logoInput").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    $("logoPreview").src = reader.result;
-    $("logoPreview").classList.toggle("hidden", !$("showLogo").checked);
-  };
-  reader.readAsDataURL(file);
-});
-$("showLogo").addEventListener("change", () => $("logoPreview").classList.toggle("hidden", !$("showLogo").checked));
 $("showHeader").addEventListener("change", () => $("posterHeader").classList.toggle("hidden", !$("showHeader").checked));
 $("showFooter").addEventListener("change", () => $("posterFooter").classList.toggle("hidden", !$("showFooter").checked));
 $("showDate").addEventListener("change", () => dateDisplay.classList.toggle("hidden", !$("showDate").checked));
-$("showHandle").addEventListener("change", () => $("handleWrap").classList.toggle("hidden", !$("showHandle").checked));
+$("showHandle").addEventListener("change", () => handleWrap.classList.toggle("hidden", !$("showHandle").checked));
 
+// HD Download
 $("downloadBtn").addEventListener("click", async () => {
   $("downloadBtn").textContent = "બની રહ્યું છે...";
   try {
@@ -224,6 +289,7 @@ $("downloadBtn").addEventListener("click", async () => {
   }
 });
 
+// Copy Caption
 $("copyCaptionBtn").addEventListener("click", () => {
   const caption = `${$("mainQuote").value}\n${$("subQuote").value}\n\n📅 ${$("dateInput").value}\n🌐 jivsevak.github.io\n📲 @jivsevak\n\n#Jivsevak #JivsevakParivar #Jivdaya #Gandhinagar #Gujarat`;
   navigator.clipboard.writeText(caption).then(() => {
@@ -232,6 +298,7 @@ $("copyCaptionBtn").addEventListener("click", () => {
   });
 });
 
+// Share
 $("shareBtn").addEventListener("click", async () => {
   const caption = `${$("mainQuote").value}\n${$("subQuote").value}\n\n🌐 jivsevak.github.io | @jivsevak`;
   if (navigator.share) {
