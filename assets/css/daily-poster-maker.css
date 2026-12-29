@@ -18,7 +18,7 @@ body {
 .app-header p { font-size: 0.85rem; opacity: 0.9; }
 
 .workspace {
-  max-width: 1240px;
+  max-width: 1260px;
   margin: 22px auto;
   padding: 0 14px;
   display: grid;
@@ -49,11 +49,7 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
-.lang-btn.active {
-  background: #0f392b;
-  color: #fff;
-  border-color: #0f392b;
-}
+.lang-btn.active { background: #0f392b; color: #fff; border-color: #0f392b; }
 
 .control-group select,
 .control-group input[type="text"],
@@ -80,7 +76,6 @@ body {
 
 .checkbox-row { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 500 !important; }
 .checkbox-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: #0f392b; }
-
 input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; }
 
 .action-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
@@ -104,8 +99,8 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
   width: 100%;
   max-width: 500px;
   overflow: hidden;
-  border-radius: 6px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -115,9 +110,11 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
   --border-color: #facc15;
 }
 
-.size-square { aspect-ratio: 1 / 1; }
-.size-portrait { aspect-ratio: 4 / 5; }
-.size-story { aspect-ratio: 9 / 16; max-width: 390px; }
+/* Aspect Ratios */
+.size-portrait { aspect-ratio: 4 / 5; max-width: 480px; }
+.size-square { aspect-ratio: 1 / 1; max-width: 500px; }
+.size-story { aspect-ratio: 9 / 16; max-width: 370px; }
+.size-wide { aspect-ratio: 16 / 9; max-width: 640px; }
 
 .bg-image-layer {
   position: absolute;
@@ -128,9 +125,9 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
   z-index: 1;
 }
 
-.overlay-layer { position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, 0.45); }
+.overlay-layer { position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, 0.2); }
 
-/* 15 Border Styles */
+/* 15 Borders */
 .border-none { border: none; }
 .border-solid { border: 6px solid var(--border-color); }
 .border-dotted { border: 6px dotted var(--border-color); }
@@ -159,12 +156,12 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
 .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 5px 5px; }
 .corner-br { bottom: 14px; right: 14px; border-width: 0 5px 5px 0; }
 
-/* Content */
+/* Content Layout */
 .poster-content {
   position: relative;
   z-index: 5;
   height: 100%;
-  padding: 24px 22px;
+  padding: 20px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -178,26 +175,36 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
   gap: 8px;
 }
 
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 5px 12px 5px 5px;
+  border-radius: 30px;
+  border: 1px solid var(--accent-color);
+}
+
 .poster-header img {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent-color);
   background: #fff;
 }
 
-.brand-text { display: flex; flex-direction: column; text-align: left; flex: 1; }
-.brand-name { font-size: 0.92rem; font-weight: 800; color: var(--accent-color); }
-.brand-tag { font-size: 0.7rem; opacity: 0.95; }
+.brand-text { display: flex; flex-direction: column; text-align: left; }
+.brand-name { font-size: 0.88rem; font-weight: 800; color: var(--accent-color); line-height: 1.15; }
+.brand-tag { font-size: 0.68rem; color: #fff; opacity: 0.95; }
 
 .date-badge {
   font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 8px;
+  font-weight: 700;
+  padding: 5px 10px;
   border-radius: 20px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid var(--accent-color);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1.5px solid var(--accent-color);
   color: #fff;
 }
 
@@ -211,53 +218,79 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
 }
 
 .center-image-wrap {
-  width: 130px;
-  height: 130px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--accent-color);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 .center-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
 .quote-box {
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.55);
-  max-width: 96%;
+  background: rgba(0, 0, 0, 0.7);
+  max-width: 98%;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 .quote-display {
   font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Poppins', sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1.45;
   white-space: pre-line;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-.sub-quote-display { font-size: 0.9rem; font-weight: 500; margin-top: 8px; opacity: 0.95; }
-
-.hashtag-display {
-  font-size: 0.8rem;
-  font-weight: 600;
+.sub-quote-display {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-top: 8px;
   color: var(--accent-color);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* @jivsevak Corner Pill Badge */
+.divider-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 82%;
+  margin-top: 2px;
+}
+.divider-line .line { flex: 1; height: 1.5px; background: var(--accent-color); opacity: 0.85; }
+.handle-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1.5px solid var(--accent-color);
+  padding: 3px 14px;
+  border-radius: 20px;
   letter-spacing: 0.3px;
 }
 
-.divider-line { display: flex; align-items: center; gap: 10px; width: 78%; }
-.divider-line .line { flex: 1; height: 1px; background: var(--accent-color); opacity: 0.8; }
-.divider-line .handle { font-size: 0.78rem; font-weight: 700; color: var(--accent-color); }
-
+/* Footer Attractive Pill */
 .poster-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 4px;
+}
+.footer-pill {
   font-size: 0.78rem;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--accent-color);
+  padding: 6px 16px;
+  border-radius: 25px;
+  color: #fff;
 }
 
 .hidden { display: none !important; }
