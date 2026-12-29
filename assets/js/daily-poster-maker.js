@@ -2,26 +2,23 @@ const langContent = {
   gu: {
     brandName: "જીવસેવક પરિવાર",
     brandTag: "સેવા • શ્રદ્ધા • વિશ્વાસ",
-    quote: '✨ "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે" ✨',
-    sub: "જીવસેવા એ જ સાચી માનવતા...",
-    footer: "જીવસેવા કરીએ • જીવ બચાવીએ",
-    hashtag: "#Jivsevak #Jivdaya #Gandhinagar"
+    quote: "સ્વર્ગમાં ના મળે એ સુખ તારા ધામમાં છે.\nમુસીબત ગમે તે હોય સમાધાન તારા નામમાં છે.!",
+    sub: '✨ "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે" ✨',
+    footer: "જીવસેવા કરીએ • જીવ બચાવીએ"
   },
   hi: {
     brandName: "जीवसेवक परिवार",
     brandTag: "सेवा • श्रद्धा • विश्वास",
-    quote: '✨ "जो भी छोटी सेवा करे, वह हर व्यक्ति जीवसेवक है" ✨',
-    sub: "जीवसेवा ही सच्ची मानवता है...",
-    footer: "जीवसेवा करें • जीव बचाएं",
-    hashtag: "#Jivsevak #Jivdaya #Bezubaan"
+    quote: "स्वर्ग में न मिले वह सुख तेरे धाम में है।\nमुसीबत कैसी भी हो समाधान तेरे नाम में है।!",
+    sub: '✨ "जो भी छोटी सेवा करे, वह हर व्यक्ति जीवसेवक है" ✨',
+    footer: "जीवसेवा करें • जीव बचाएं"
   },
   en: {
     brandName: "JIVSEVAK PARIVAR",
     brandTag: "Seva • Shraddha • Vishwas",
-    quote: '✨ "Whoever does even a small act of service is a JivSevak" ✨',
-    sub: "Serving every living being is true humanity...",
-    footer: "Serve Lives • Save Lives",
-    hashtag: "#Jivsevak #AnimalWelfare #HumanityFirst"
+    quote: "True peace resides in selfless devotion.\nEvery challenge finds its answer in faith.!",
+    sub: '✨ "Whoever does even a small act of service is a JivSevak" ✨',
+    footer: "Serve Lives • Save Lives"
   }
 };
 
@@ -66,13 +63,11 @@ const bgImageLayer = $("bgImageLayer");
 const quoteBox = $("quoteBox");
 const quoteDisplay = $("quoteDisplay");
 const subQuoteDisplay = $("subQuoteDisplay");
-const hashtagDisplay = $("hashtagDisplay");
 const dateDisplay = $("dateDisplay");
 const brandNameDisplay = $("brandNameDisplay");
 const brandTagDisplay = $("brandTagDisplay");
 const footerTagDisplay = $("footerTagDisplay");
 
-// Populate 30 themes
 themes30.forEach((t, i) => {
   const opt = document.createElement("option");
   opt.value = i;
@@ -80,7 +75,6 @@ themes30.forEach((t, i) => {
   $("themeSelect").appendChild(opt);
 });
 
-// Set today's date
 const today = new Date();
 const formattedDate = today.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 $("dateInput").value = formattedDate;
@@ -96,11 +90,13 @@ function hexToRgba(hex, alpha) {
 function updateTextBg() {
   if (!$("showTextBg").checked) {
     quoteBox.style.background = "transparent";
+    quoteBox.style.boxShadow = "none";
     quoteBox.style.padding = "4px 6px";
   } else {
     const opacity = $("textBgOpacity").value / 100;
     $("textBgOpacityVal").textContent = $("textBgOpacity").value;
     quoteBox.style.background = hexToRgba($("textBgColor").value, opacity);
+    quoteBox.style.boxShadow = "0 6px 24px rgba(0, 0, 0, 0.35)";
     quoteBox.style.padding = "16px 18px";
   }
 }
@@ -118,11 +114,11 @@ function applyTheme(index) {
   posterCanvas.style.setProperty("--accent-color", t.accent);
   posterCanvas.style.setProperty("--border-color", t.accent);
   $("quoteColor").value = t.text;
+  $("subQuoteColor").value = t.accent;
   quoteDisplay.style.color = t.text;
-  subQuoteDisplay.style.color = t.text;
+  subQuoteDisplay.style.color = t.accent;
 }
 
-// Language switchers
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
@@ -135,14 +131,11 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
     quoteDisplay.textContent = c.quote;
     $("subQuote").value = c.sub;
     subQuoteDisplay.textContent = c.sub;
-    $("hashtagInput").value = c.hashtag;
-    hashtagDisplay.textContent = c.hashtag;
   });
 });
 
-// Events
 $("sizeSelect").addEventListener("change", (e) => {
-  posterCanvas.classList.remove("size-square", "size-portrait", "size-story");
+  posterCanvas.classList.remove("size-portrait", "size-square", "size-story", "size-wide");
   posterCanvas.classList.add(e.target.value);
 });
 
@@ -154,13 +147,10 @@ $("borderSelect").addEventListener("change", (e) => {
 
 $("mainQuote").addEventListener("input", (e) => (quoteDisplay.textContent = e.target.value));
 $("subQuote").addEventListener("input", (e) => (subQuoteDisplay.textContent = e.target.value));
-$("hashtagInput").addEventListener("input", (e) => (hashtagDisplay.textContent = e.target.value));
 $("dateInput").addEventListener("input", (e) => (dateDisplay.textContent = e.target.value));
 
-$("quoteColor").addEventListener("input", (e) => {
-  quoteDisplay.style.color = e.target.value;
-  subQuoteDisplay.style.color = e.target.value;
-});
+$("quoteColor").addEventListener("input", (e) => (quoteDisplay.style.color = e.target.value));
+$("subQuoteColor").addEventListener("input", (e) => (subQuoteDisplay.style.color = e.target.value));
 
 $("fontSizeRange").addEventListener("input", (e) => {
   $("fontSizeVal").textContent = e.target.value;
@@ -172,7 +162,6 @@ $("showTextBg").addEventListener("change", updateTextBg);
 $("textBgColor").addEventListener("input", updateTextBg);
 $("textBgOpacity").addEventListener("input", updateTextBg);
 
-// Image inputs
 $("bgImageInput").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -218,9 +207,8 @@ $("showLogo").addEventListener("change", () => $("logoPreview").classList.toggle
 $("showHeader").addEventListener("change", () => $("posterHeader").classList.toggle("hidden", !$("showHeader").checked));
 $("showFooter").addEventListener("change", () => $("posterFooter").classList.toggle("hidden", !$("showFooter").checked));
 $("showDate").addEventListener("change", () => dateDisplay.classList.toggle("hidden", !$("showDate").checked));
-$("showHashtag").addEventListener("change", () => hashtagDisplay.classList.toggle("hidden", !$("showHashtag").checked));
+$("showHandle").addEventListener("change", () => $("handleWrap").classList.toggle("hidden", !$("showHandle").checked));
 
-// HD Download
 $("downloadBtn").addEventListener("click", async () => {
   $("downloadBtn").textContent = "બની રહ્યું છે...";
   try {
@@ -236,18 +224,16 @@ $("downloadBtn").addEventListener("click", async () => {
   }
 });
 
-// Copy Caption
 $("copyCaptionBtn").addEventListener("click", () => {
-  const caption = `${$("mainQuote").value}\n${$("subQuote").value}\n\n📅 ${$("dateInput").value}\n🌐 jivsevak.github.io\n📲 @jivsevak\n\n${$("hashtagInput").value}`;
+  const caption = `${$("mainQuote").value}\n${$("subQuote").value}\n\n📅 ${$("dateInput").value}\n🌐 jivsevak.github.io\n📲 @jivsevak\n\n#Jivsevak #JivsevakParivar #Jivdaya #Gandhinagar #Gujarat`;
   navigator.clipboard.writeText(caption).then(() => {
     $("copyCaptionBtn").textContent = "✅ કોપી થઈ ગયું!";
     setTimeout(() => ($("copyCaptionBtn").textContent = "📋 કેપ્શન કોપી કરો"), 2000);
   });
 });
 
-// Share
 $("shareBtn").addEventListener("click", async () => {
-  const caption = `${$("mainQuote").value}\n${$("subQuote").value}\n\n🌐 jivsevak.github.io | @jivsevak\n${$("hashtagInput").value}`;
+  const caption = `${$("mainQuote").value}\n${$("subQuote").value}\n\n🌐 jivsevak.github.io | @jivsevak`;
   if (navigator.share) {
     try {
       const canvas = await html2canvas(posterCanvas, { scale: 2, useCORS: true });
@@ -265,7 +251,6 @@ $("shareBtn").addEventListener("click", async () => {
   }
 });
 
-// Init
 applyTheme(0);
 updateOverlay();
 updateTextBg();
