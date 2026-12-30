@@ -15,7 +15,7 @@
   <header class="app-header">
     <div class="header-inner">
       <h1>🐾 JivSevak Daily Poster Maker (Pro)</h1>
-      <p>jivsevak.github.io • 3 ભાષા • 30 થીમ • 15 બોર્ડર • Drag & Drop • ક્રિસ્પ HD</p>
+      <p>jivsevak.github.io • 3 ભાષા • 30 થીમ • 15 બોર્ડર • Box Zoom & Drag • ક્રિસ્પ HD</p>
     </div>
   </header>
 
@@ -43,30 +43,33 @@
           </select>
         </div>
         <div>
-          <label for="themeSelect">3. 30 દિવસની થીમ</label>
+          <label for="themeSelect">3. 30 દિવસની થીમ (Auto Color)</label>
           <select id="themeSelect"></select>
         </div>
       </div>
 
-      <div class="control-group">
-        <label for="borderSelect">4. 15 બોર્ડર સ્ટાઇલ (Frame / Border Style)</label>
-        <select id="borderSelect">
-          <option value="border-none">1. કોઈ બોર્ડર નહીં (Clean)</option>
-          <option value="border-corners">2. Corner Colored Frame</option>
-          <option value="border-solid">3. Solid Classic Border</option>
-          <option value="border-dotted" selected>4. Dotted Border (ડોટેડ)</option>
-          <option value="border-dashed">5. Dashed Border (ડેશ્ડ)</option>
-          <option value="border-double">6. Double Royal Border</option>
-          <option value="border-inset">7. Inset Elegant Frame</option>
-          <option value="border-outset">8. Outset 3D Frame</option>
-          <option value="border-groove">9. Groove Antique Frame</option>
-          <option value="border-ridge">10. Ridge Golden Frame</option>
-          <option value="border-neon">11. Neon Glow Frame</option>
-          <option value="border-top-bottom">12. Top & Bottom Line Only</option>
-          <option value="border-left-right">13. Left & Right Accent Bars</option>
-          <option value="border-rounded-thick">14. Rounded Thick Card</option>
-          <option value="border-minimal-dash">15. Minimal Inner Dash</option>
-        </select>
+      <div class="control-group box-card">
+        <label for="borderSelect">4. 15 બોર્ડર સ્ટાઇલ અને કલર (Frame Style & Color)</label>
+        <div class="two-col">
+          <select id="borderSelect">
+            <option value="border-none">1. કોઈ બોર્ડર નહીં (Clean)</option>
+            <option value="border-corners">2. Corner Colored Frame</option>
+            <option value="border-solid">3. Solid Classic Border</option>
+            <option value="border-dotted" selected>4. Dotted Border (ડોટેડ)</option>
+            <option value="border-dashed">5. Dashed Border (ડેશ્ડ)</option>
+            <option value="border-double">6. Double Royal Border</option>
+            <option value="border-inset">7. Inset Elegant Frame</option>
+            <option value="border-outset">8. Outset 3D Frame</option>
+            <option value="border-groove">9. Groove Antique Frame</option>
+            <option value="border-ridge">10. Ridge Golden Frame</option>
+            <option value="border-neon">11. Neon Glow Frame</option>
+            <option value="border-top-bottom">12. Top & Bottom Line Only</option>
+            <option value="border-left-right">13. Left & Right Accent Bars</option>
+            <option value="border-rounded-thick">14. Rounded Thick Card</option>
+            <option value="border-minimal-dash">15. Minimal Inner Dash</option>
+          </select>
+          <input type="color" id="borderColorInput" value="#facc15" title="બોર્ડર કલર પસંદ કરો" />
+        </div>
       </div>
 
       <div class="control-group">
@@ -97,7 +100,7 @@
         </div>
       </div>
 
-      <!-- Text Sizing & Alignment -->
+      <!-- 8. Text Size, Box Scale (As-It-Is Zoom), & Alignment -->
       <div class="control-group box-card">
         <label>8. ટેક્સ્ટ સાઈઝ અને બોક્સ પહોળાઈ (Zoom In/Out)</label>
         <div class="two-col">
@@ -110,6 +113,8 @@
             <input type="range" id="subFontSizeRange" min="9" max="26" value="13" />
           </div>
         </div>
+        <label for="boxScaleRange">આખું બોક્સ ઝૂમ (Text As-It-Is): <span id="boxScaleVal">100</span>%</label>
+        <input type="range" id="boxScaleRange" min="50" max="140" value="100" />
         <label for="boxWidthRange">બોક્સની પહોળાઈ (Width): <span id="boxWidthVal">88</span>%</label>
         <input type="range" id="boxWidthRange" min="40" max="98" value="88" />
         <div class="lang-switch">
@@ -129,11 +134,11 @@
         <div class="two-col">
           <div>
             <label for="textBgColor">બોક્સ કલર</label>
-            <input type="color" id="textBgColor" value="#000000" />
+            <input type="color" id="textBgColor" value="#0f392b" />
           </div>
           <div>
-            <label for="textBgOpacity">ડાર્કનેસ: <span id="textBgOpacityVal">72</span>%</label>
-            <input type="range" id="textBgOpacity" min="0" max="100" value="72" />
+            <label for="textBgOpacity">ડાર્કનેસ: <span id="textBgOpacityVal">75</span>%</label>
+            <input type="range" id="textBgOpacity" min="0" max="100" value="75" />
           </div>
         </div>
       </div>
@@ -200,7 +205,7 @@
       <div class="drag-tip">💡 ટિપ: <strong>ટેક્સ્ટ બોક્સ</strong>, <strong>@jivsevak</strong> કે <strong>નાના ફોટા</strong> ને સીધો આંગળી/માઉસથી ખેંચીને ગમે ત્યાં મૂકો!</div>
 
       <div id="posterCanvas" class="poster-canvas size-portrait border-dotted">
-        <!-- Div Background Layer (Prevents Stretch in html2canvas) -->
+        <!-- Stretch-Free Div Background Layer -->
         <div id="bgImageLayer" class="bg-image-layer"></div>
         <div id="overlayLayer" class="overlay-layer"></div>
 
@@ -222,8 +227,8 @@
           <span id="dateDisplay" class="date-badge"></span>
         </div>
 
-        <!-- Draggable Quote Box -->
-        <div id="quoteBox" class="draggable quote-box" style="top: 56%; left: 50%; transform: translateX(-50%); width: 88%;">
+        <!-- Draggable & Scalable Quote Box -->
+        <div id="quoteBox" class="draggable quote-box" style="top: 56%; left: 50%; transform: translateX(-50%) scale(1); width: 88%;">
           <h2 id="quoteDisplay" class="quote-display">સ્વર્ગમાં ના મળે એ સુખ તારા ધામમાં છે.
 મુસીબત ગમે તે હોય સમાધાન તારા નામમાં છે.!</h2>
           <p id="subQuoteDisplay" class="sub-quote-display">✨ "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે" ✨</p>
@@ -234,8 +239,8 @@
           <img id="centerImageLayer" src="" alt="Center Visual" />
         </div>
 
-        <!-- Draggable @jivsevak Badge -->
-        <div id="handleWrap" class="draggable handle-wrap" style="bottom: 11%; right: 6%;">
+        <!-- Draggable @jivsevak Badge (Default Center) -->
+        <div id="handleWrap" class="draggable handle-wrap" style="bottom: 11%; left: 50%; transform: translateX(-50%);">
           <span class="handle-badge">@jivsevak</span>
         </div>
 
