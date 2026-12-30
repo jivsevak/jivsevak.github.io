@@ -177,8 +177,9 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
 .border-minimal-dash::after {
   content: "";
   position: absolute;
-  inset: 10px;
-  border: 2.5px dashed var(--border-color);
+  inset: 8px;
+  border: 2px dashed var(--border-color);
+  border-radius: 6px;
   pointer-events: none;
   z-index: 4;
 }
@@ -190,12 +191,12 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
 .corner-bl { bottom: 12px; left: 12px; border-width: 0 0 5px 5px; }
 .corner-br { bottom: 12px; right: 12px; border-width: 0 5px 5px 0; }
 
-/* Fixed Header & Footer */
+/* Fixed Header & Footer (Proper Space from Border) */
 .poster-header {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  right: 14px;
+  top: 22px;
+  left: 22px;
+  right: 22px;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -236,9 +237,9 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
 
 .poster-footer {
   position: absolute;
-  bottom: 12px;
-  left: 0;
-  right: 0;
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
   z-index: 10;
   display: flex;
   justify-content: center;
@@ -270,10 +271,13 @@ input[type="color"] { width: 100%; height: 34px; border: 1px solid #d1d5db; bord
   outline-offset: 4px;
 }
 
+/* Proper Distinct Quote Box */
 .quote-box {
-  padding: 12px 16px;
-  border-radius: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
   background: var(--badge-bg);
+  border: 1.5px solid var(--accent-color);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   text-align: center;
 }
 
