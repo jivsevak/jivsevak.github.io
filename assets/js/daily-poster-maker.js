@@ -180,10 +180,15 @@ function updateTextBg() {
   $("textBgOpacityVal").textContent = $("textBgOpacity").value;
   const rgba = hexToRgba($("textBgColor").value, alpha);
   posterCanvas.style.setProperty("--badge-bg", rgba);
+
   if (!$("showTextBg").checked) {
     quoteBox.style.background = "transparent";
+    quoteBox.style.border = "none";
+    quoteBox.style.boxShadow = "none";
   } else {
     quoteBox.style.background = rgba;
+    quoteBox.style.border = "1.5px solid var(--accent-color)";
+    quoteBox.style.boxShadow = "0 8px 28px rgba(0, 0, 0, 0.55)";
   }
 }
 
