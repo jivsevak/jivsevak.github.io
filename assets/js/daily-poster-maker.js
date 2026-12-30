@@ -2,21 +2,21 @@ const langContent = {
   gu: {
     brandName: "જીવસેવક પરિવાર",
     brandTag: "સેવા • શ્રદ્ધા • વિશ્વાસ",
-    quote: "પ્રેમ થવો એ ભાગ્ય છે...\nપણ આ અબોલ જીવો સાથે થવો એ સૌભાગ્ય છે... 🌸",
+    quote: "સ્વર્ગમાં ના મળે એ સુખ તારા ધામમાં છે.\nમુસીબત ગમે તે હોય સમાધાન તારા નામમાં છે.!",
     sub: '✨ "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે" ✨',
     footer: "જીવસેવા કરીએ • જીવ બચાવીએ"
   },
   hi: {
     brandName: "जीवसेवक परिवार",
     brandTag: "सेवा • श्रद्धा • विश्वास",
-    quote: "प्रेम होना भाग्य हैं...\nपर इनसे होना सौभाग्य हैं... 🌸",
+    quote: "स्वर्ग में न मिले वह सुख तेरे धाम में है।\nमुसीबत कैसी भी हो समाधान तेरे नाम में है।!",
     sub: '✨ "जो भी छोटी सेवा करे, वह हर व्यक्ति जीवसेवक है" ✨',
     footer: "जीवसेवा करें • जीव बचाएं"
   },
   en: {
     brandName: "JIVSEVAK PARIVAR",
     brandTag: "Seva • Shraddha • Vishwas",
-    quote: "To love is a blessing...\nTo be loved by these pure souls is pure grace... 🌸",
+    quote: "True peace resides in selfless devotion.\nEvery challenge finds its answer in faith.!",
     sub: '✨ "Whoever does even a small act of service is a JivSevak" ✨',
     footer: "Serve Lives • Save Lives"
   }
@@ -67,7 +67,7 @@ const dateDisplay = $("dateDisplay");
 const handleWrap = $("handleWrap");
 const centerImageWrap = $("centerImageWrap");
 
-// Populate 30 themes
+// Populate 30 Themes
 themes30.forEach((t, i) => {
   const opt = document.createElement("option");
   opt.value = i;
@@ -80,7 +80,7 @@ const formattedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", m
 $("dateInput").value = formattedDate;
 dateDisplay.textContent = formattedDate;
 
-// Make any element draggable inside posterCanvas (Mouse + Touch)
+// Drag & Drop (Mouse + Touch)
 function makeDraggable(el) {
   let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
@@ -126,30 +126,31 @@ makeDraggable(quoteBox);
 makeDraggable(handleWrap);
 makeDraggable(centerImageWrap);
 
-// Reset positions
+// Reset Positions
 $("resetPosBtn").addEventListener("click", () => {
-  quoteBox.style.cssText = "top: 16%; left: 50%; transform: translateX(-50%);";
-  handleWrap.style.cssText = "bottom: 14%; right: 8%; top: auto; left: auto; transform: none;";
-  centerImageWrap.style.cssText = "top: 45%; left: 50%; transform: translate(-50%, -50%);";
+  quoteBox.style.cssText = `top: 56%; left: 50%; transform: translateX(-50%); width: ${$("boxWidthRange").value}%; text-align: center;`;
+  handleWrap.style.cssText = "bottom: 11%; right: 6%; top: auto; left: auto; transform: none;";
+  centerImageWrap.style.cssText = "top: 38%; left: 50%; transform: translate(-50%, -50%);";
   updateTextBg();
 });
 
-// Background Zoom / Pan
-function updateBgTransform() {
-  const z = $("bgZoom").value / 100;
+// Stretch-Free Background Zoom & Pan
+function updateBgStyle() {
+  const z = $("bgZoom").value;
   const x = $("bgPosX").value;
   const y = $("bgPosY").value;
-  $("bgZoomVal").textContent = $("bgZoom").value;
+  $("bgZoomVal").textContent = z;
   $("bgPosXVal").textContent = x;
   $("bgPosYVal").textContent = y;
-  bgImageLayer.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+  bgImageLayer.style.backgroundSize = z === "100" ? "cover" : `${z}%`;
+  bgImageLayer.style.backgroundPosition = `${x}% ${y}%`;
 }
 
-$("bgZoom").addEventListener("input", updateBgTransform);
-$("bgPosX").addEventListener("input", updateBgTransform);
-$("bgPosY").addEventListener("input", updateBgTransform);
+$("bgZoom").addEventListener("input", updateBgStyle);
+$("bgPosX").addEventListener("input", updateBgStyle);
+$("bgPosY").addEventListener("input", updateBgStyle);
 
-// Text Box BG
+// Text Box BG & Width
 function hexToRgba(hex, alpha) {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -165,6 +166,21 @@ function updateTextBg() {
     quoteBox.style.background = hexToRgba($("textBgColor").value, $("textBgOpacity").value / 100);
   }
 }
+
+$("boxWidthRange").addEventListener("input", (e) => {
+  $("boxWidthVal").textContent = e.target.value;
+  quoteBox.style.width = `${e.target.value}%`;
+});
+
+$("fontSizeRange").addEventListener("input", (e) => {
+  $("fontSizeVal").textContent = e.target.value;
+  quoteDisplay.style.fontSize = `${e.target.value}px`;
+});
+
+$("subFontSizeRange").addEventListener("input", (e) => {
+  $("subFontSizeVal").textContent = e.target.value;
+  subQuoteDisplay.style.fontSize = `${e.target.value}px`;
+});
 
 function updateOverlay() {
   $("overlayVal").textContent = $("overlayRange").value;
@@ -199,7 +215,7 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
   });
 });
 
-// Text Align
+// Align
 document.querySelectorAll(".align-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".align-btn").forEach((b) => b.classList.remove("active"));
@@ -208,7 +224,7 @@ document.querySelectorAll(".align-btn").forEach((btn) => {
   });
 });
 
-// Controls Events
+// Events
 $("sizeSelect").addEventListener("change", (e) => {
   posterCanvas.className = `poster-canvas ${e.target.value} ${$("borderSelect").value}`;
 });
@@ -221,22 +237,18 @@ $("subQuote").addEventListener("input", (e) => (subQuoteDisplay.textContent = e.
 $("dateInput").addEventListener("input", (e) => (dateDisplay.textContent = e.target.value));
 $("quoteColor").addEventListener("input", (e) => (quoteDisplay.style.color = e.target.value));
 $("subQuoteColor").addEventListener("input", (e) => (subQuoteDisplay.style.color = e.target.value));
-$("fontSizeRange").addEventListener("input", (e) => {
-  $("fontSizeVal").textContent = e.target.value;
-  quoteDisplay.style.fontSize = `${e.target.value}px`;
-});
 $("overlayRange").addEventListener("input", updateOverlay);
 $("showTextBg").addEventListener("change", updateTextBg);
 $("textBgColor").addEventListener("input", updateTextBg);
 $("textBgOpacity").addEventListener("input", updateTextBg);
 
-// Images
+// Background Image Upload (as CSS background-image)
 $("bgImageInput").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
-    bgImageLayer.src = reader.result;
+    bgImageLayer.style.backgroundImage = `url('${reader.result}')`;
     bgImageLayer.classList.toggle("hidden", !$("showBgImage").checked);
     updateOverlay();
   };
@@ -247,6 +259,7 @@ $("showBgImage").addEventListener("change", () => {
   updateOverlay();
 });
 
+// Center Small Image Upload
 $("centerImageInput").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -268,16 +281,33 @@ $("centerImgSize").addEventListener("input", (e) => {
   centerImageWrap.style.height = sz;
 });
 
+// Logo Upload
+$("logoInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("logoPreview").src = reader.result;
+    $("logoPreview").style.display = $("showLogo").checked ? "block" : "none";
+  };
+  reader.readAsDataURL(file);
+});
+$("showLogo").addEventListener("change", () => ($("logoPreview").style.display = $("showLogo").checked ? "block" : "none"));
+
 $("showHeader").addEventListener("change", () => $("posterHeader").classList.toggle("hidden", !$("showHeader").checked));
 $("showFooter").addEventListener("change", () => $("posterFooter").classList.toggle("hidden", !$("showFooter").checked));
 $("showDate").addEventListener("change", () => dateDisplay.classList.toggle("hidden", !$("showDate").checked));
 $("showHandle").addEventListener("change", () => handleWrap.classList.toggle("hidden", !$("showHandle").checked));
 
-// HD Download
+// HD Download (Stretch-Free)
 $("downloadBtn").addEventListener("click", async () => {
   $("downloadBtn").textContent = "બની રહ્યું છે...";
   try {
-    const canvas = await html2canvas(posterCanvas, { scale: 3, useCORS: true });
+    const canvas = await html2canvas(posterCanvas, {
+      scale: 3,
+      useCORS: true,
+      backgroundColor: null
+    });
     const link = document.createElement("a");
     link.download = `jivsevak-poster-${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
@@ -321,3 +351,4 @@ $("shareBtn").addEventListener("click", async () => {
 applyTheme(0);
 updateOverlay();
 updateTextBg();
+updateBgStyle();
