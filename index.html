@@ -73,27 +73,6 @@
             "https://www.facebook.com/jivsevak/?hl=en",
             "https://www.youtube.com/@jivsevak"
           ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is JivSevak (જીવસેવક પરિવાર) Gandhinagar?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "JivSevak is a Gandhinagar-based ecosystem offering free animal welfare seva, city-wise trust & seva creator directory, volunteer ID cards, free youth AI & cyber security seminars, low-cost food franchise models, business startup development, student support, and daily health motivation."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How to join JivSevak Free AI Seminar, Food Franchise or Volunteer Team?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Visit https://jivsevak.github.io/ and submit your details in the secure registration form. Team JivSevak will connect with you during evening hours (6:30 PM to 9:30 PM) or Sundays."
-              }
-            }
-          ]
         }
       ]
     }
@@ -141,10 +120,8 @@
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
         }
-        .seva-card { transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .seva-card:hover { transform: translateY(-7px); box-shadow: 0 20px 30px -10px rgba(6, 102, 153, 0.25); border-color: #066699; }
-        .img-zoom { transition: transform 0.6s ease; }
-        .seva-card:hover .img-zoom { transform: scale(1.08); }
+        .seva-card { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .seva-card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(6, 102, 153, 0.25); border-color: #066699; }
         .lang-btn.active { background-color: #066699; color: #ffffff; box-shadow: 0 2px 6px rgba(6, 102, 153, 0.35); }
         .dir-pill.active { background-color: #066699 !important; color: #ffffff !important; border-color: #066699 !important; }
         .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -152,22 +129,21 @@
 </head>
 <body class="antialiased selection:bg-[#066699] selection:text-white">
 
-    <!-- 1. TOP MARQUEE & 3-LANGUAGE STICKY HEADER -->
+    <!-- 1. TOP MARQUEE -->
     <div class="bg-[#033552] text-white py-2 border-b border-[#0a82c2]/40 marquee-wrapper">
         <div class="marquee-content text-xs sm:text-sm font-bold tracking-wide items-center">
             <span class="mx-4 text-amber-300">🐾 "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે!"</span>
             <span class="mx-4 text-cyan-300">🤖 Free AI & Cyber Security Seminar (દર રવિવારે Live Zoom Demo - રજિસ્ટ્રેશન શરૂ)</span>
             <span class="mx-4 text-orange-300">🍔 Low-Cost Food Franchise & Business Hub (સરગાસણ, ગાંધીનગર)</span>
             <span class="mx-4 text-rose-300">🏛️ Trust & 24x7 Seva Registration: તમારા ટ્રસ્ટ, ગૌશાળા, ડોગ કેર અથવા FB/Insta સેવા પેજને રજિસ્ટર કરો</span>
-            <span class="mx-4 text-indigo-300">🎓 Student & Campus Support: સ્કૂલ-કોલેજ સર્ટિફિકેટ, IT પ્રોજેક્ટ્સ & જોબ-વિદેશ માર્ગદર્શન</span>
+            <span class="mx-4 text-indigo-300">🎓 Student & Campus Support: સ્કૂલ-કોલેજ સર્ટિફિકેટ, IT પ્રોજેક્ટ્સ & જોબ માર્ગદર્શન</span>
             <span class="mx-4 text-lime-300">🔥 Daily Motivation & Health Zone: જુસ્સો, ફિટનેસ અને તણાવમુક્ત જીવન</span>
             <span class="mx-4 text-sky-300">🏆 ગૌરવની વાત: આપણી નિઃસ્વાર્થ સેવાની નોંધ વનતારા (Vantara) સુધી પહોંચી છે!</span>
             <span class="mx-4 text-amber-300">🐾 "જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે!"</span>
-            <span class="mx-4 text-cyan-300">🤖 Free AI & Cyber Security Seminar (દર રવિવારે Live Zoom Demo - રજિસ્ટ્રેશન શરૂ)</span>
-            <span class="mx-4 text-orange-300">🍔 Low-Cost Food Franchise & Business Hub (સરગાસણ, ગાંધીનગર)</span>
         </div>
     </div>
 
+    <!-- STICKY HEADER WITH DYNAMIC LIVE BADGES & GU/HI/EN -->
     <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 border-b-2 border-[#066699]/20 w-full">
         <div class="max-w-7xl mx-auto px-2.5 sm:px-5 py-2 flex justify-between items-center gap-1.5">
             
@@ -196,15 +172,19 @@
                     <button onclick="setLanguage('en')" id="btn-en" class="lang-btn text-[#066699] px-2 py-1 rounded-full transition">EN</button>
                 </div>
 
-                <!-- Desktop Nav -->
+                <!-- Desktop Nav with Dynamic Live Counts -->
                 <nav class="hidden xl:flex space-x-1.5 font-bold text-slate-700 items-center text-xs">
-                    <a href="pages/directory.html" class="bg-cyan-50 text-cyan-800 border border-cyan-200 px-2.5 py-1.5 rounded-full hover:bg-cyan-100 transition font-extrabold">📂 ડિરેક્ટરી</a>
+                    <a href="pages/directory.html" class="bg-cyan-50 text-cyan-800 border border-cyan-200 px-2.5 py-1.5 rounded-full hover:bg-cyan-100 transition font-extrabold">
+                        📂 ડિરેક્ટરી <span id="navCountTrusts" class="bg-cyan-700 text-white px-1.5 py-0.5 rounded-full text-[10px] ml-0.5">0</span>
+                    </a>
                     <a href="pages/poster-maker.html" class="bg-pink-50 text-pink-800 border border-pink-200 px-2.5 py-1.5 rounded-full hover:bg-pink-100 transition font-extrabold">🎨 પોસ્ટર મેકર</a>
                     <a href="pages/gallery.html" class="bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1.5 rounded-full hover:bg-teal-100 transition font-extrabold">🖼️ ગેલેરી</a>
                     <a href="pages/seva.html" class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-full hover:bg-emerald-100 transition font-extrabold">🐾 સેવા</a>
                     <a href="pages/youth-ai.html" class="bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-1.5 rounded-full hover:bg-blue-100 transition font-extrabold">🤖 AI ડેમો</a>
                     <a href="pages/trust-register.html" data-i18n="nav_trust_reg" class="bg-rose-600 text-white px-3 py-1.5 rounded-full hover:bg-rose-700 transition font-black">🏛️ Trust Reg.</a>
-                    <a href="pages/volunteer.html" data-i18n="nav_volunteer" class="bg-amber-400 text-slate-950 px-3 py-1.5 rounded-full font-black hover:bg-amber-300 transition shadow">🪪 Volunteer ID</a>
+                    <a href="pages/volunteer.html" class="bg-amber-400 text-slate-950 px-3 py-1.5 rounded-full font-black hover:bg-amber-300 transition shadow">
+                        🪪 ID <span id="navCountVolunteers" class="bg-slate-900 text-amber-300 px-1.5 py-0.5 rounded-full text-[10px] ml-0.5">0</span>
+                    </a>
                 </nav>
 
                 <!-- Mobile Hamburger -->
@@ -227,7 +207,7 @@
             <a href="pages/digital-security.html" class="mobile-link block py-2 border-b border-slate-100 text-rose-700">🛡️ વેબસાઇટ, રીલ્સ & સાયબર સિક્યુરિટી પેજ</a>
             <a href="pages/trust-register.html" data-i18n="nav_trust_reg" class="mobile-link block bg-rose-600 text-white px-3.5 py-2.5 rounded-xl font-black">🏛️ Trust, 24x7 Seva & FB Creator ID Registration</a>
             <a href="pages/admin.html" class="mobile-link block py-2 border-b border-slate-100 text-slate-600">🔐 Admin Control Panel</a>
-            <a href="pages/volunteer.html" data-i18n="nav_volunteer" class="mobile-link block bg-[#066699] text-white text-center py-3 rounded-xl font-extrabold mt-2">🪪 વોલેન્ટિયર HD પોસ્ટર / ID કાર્ડ બનાવો</a>
+            <a href="pages/volunteer.html" class="mobile-link block bg-[#066699] text-white text-center py-3 rounded-xl font-extrabold mt-2">🪪 વોલેન્ટિયર HD પોસ્ટર / ID કાર્ડ બનાવો</a>
         </div>
     </header>
 
@@ -285,7 +265,7 @@
         </div>
     </section>
 
-    <!-- 3. LIVE 3-PLATFORM STATS BAR (Admin થી લાઈવ અપડેટ થાય છે) -->
+    <!-- 3. LIVE 3-PLATFORM STATS BAR -->
     <section class="bg-[#044a70] text-white py-6 border-y-4 border-amber-400">
         <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
             <a href="https://www.facebook.com/jivsevak/?hl=en" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#033552]/90 hover:bg-[#033552] rounded-2xl border border-sky-400/30 transition block">
@@ -311,7 +291,7 @@
         </div>
     </section>
 
-    <!-- 3B. NEW: આજનું ડેઈલી HD પોસ્ટર & વિચાર (Admin માંથી લાઈવ અપડેટ) -->
+    <!-- 3B. DAILY HD SLOGAN POSTER SECTION -->
     <section id="daily-poster-section" class="py-10 px-4 bg-gradient-to-r from-[#e6f3fa] via-white to-amber-50 border-b border-[#066699]/20">
         <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border-2 border-[#066699]/25 p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-5 text-center">
@@ -471,47 +451,43 @@
         </div>
     </section>
 
-    <!-- 7. ZONE 4: JUSTDIAL-STYLE LIVE DIRECTORY (ગૌસેવા, ડોગ કેર, ટ્રસ્ટ, વોલેન્ટિયર + Insta Tag ID) -->
+    <!-- 7. ZONE 4: DYNAMIC TRUST & SEVA CREATOR DIRECTORY (HOVER + MODAL + DIRECT INSTAGRAM) -->
     <section id="city-helpline-network" class="py-14 sm:py-20 px-4 bg-gradient-to-b from-amber-50 via-white to-[#e6f3fa] border-b-4 border-[#066699]">
         <div class="max-w-7xl mx-auto">
             <div class="text-center max-w-4xl mx-auto mb-8">
                 <span class="bg-rose-600 text-white font-black uppercase text-xs sm:text-sm px-4 py-1.5 rounded-full inline-block shadow">
-                    📂 JivSevak Live Directory (Justdial સ્ટાઈલ નેટવર્ક)
+                    📂 JivSevak Live Directory (Hover + Click Detail Box)
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-4 mb-3">
                     ગૌશાળા, ડોગ કેર, ટ્રસ્ટ & <span class="text-[#066699]">નવા જોડાયેલા જીવસેવકો!</span>
                 </h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    દરેક કેટેગરી મુજબ અલગ-અલગ ફોટો, ડિટેલ, <strong>Instagram / Facebook / YouTube</strong> લિંક અને <strong>Direct Tag ID</strong> — જેથી આપણે બધા એકબીજાને ટેગ કરીને સેવા આગળ વધારી શકીએ.
+                    કોઈ પણ ટ્રસ્ટ કે સેવકના બોક્સ પર <strong>Hover</strong> કરો અને <strong>Click</strong> કરતા જ તેની બધી વિગત તથા <strong>સીધું Instagram / Facebook પેજ</strong> ખુલશે.
                 </p>
-            </div>
-
-            <!-- Category Quick Filter Pills -->
-            <div class="flex flex-wrap justify-center gap-2 mb-6">
-                <button onclick="setDirCategory('ALL', this)" class="dir-pill active bg-white border-2 border-[#066699]/30 text-[#066699] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition">બધા (All)</button>
-                <button onclick="setDirCategory('Gauseva', this)" class="dir-pill bg-white border-2 border-emerald-300 text-emerald-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition">🐄 ગૌસેવા</button>
-                <button onclick="setDirCategory('Dog Care', this)" class="dir-pill bg-white border-2 border-amber-300 text-amber-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition">🐾 ડોગ કેર</button>
-                <button onclick="setDirCategory('Bird Seva', this)" class="dir-pill bg-white border-2 border-sky-300 text-sky-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition">🕊️ પક્ષી & વાનર</button>
-                <button onclick="setDirCategory('Trust', this)" class="dir-pill bg-white border-2 border-rose-300 text-rose-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition">🏛️ ટ્રસ્ટ / NGO</button>
-                <button onclick="setDirCategory('Jivsevak', this)" class="dir-pill bg-white border-2 border-purple-300 text-purple-800 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full transition">🪪 વોલેન્ટિયર ID</button>
             </div>
 
             <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border-2 border-[#066699]/30 mb-8">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6 pb-4 border-b border-slate-200">
                     <div>
                         <h3 class="text-xl font-black text-[#066699]">🔍 શહેર, નામ કે ID થી શોધો</h3>
-                        <p class="text-xs text-slate-500">કુલ લાઈવ પરિણામ: <span id="homeDirCount" class="font-bold text-[#066699]">0</span></p>
+                        <p class="text-xs text-slate-500">લાઈવ ટ્રસ્ટ & સેવા ક્રિએટર્સ લિસ્ટ (<span id="resultCount" class="font-bold text-[#066699]">લોડ થાય છે...</span>)</p>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
-                        <input type="text" id="citySearchInput" onkeyup="renderHomeDirectory()" placeholder="શહેર / નામ લખો (દા.ત. Gandhinagar)..." class="px-4 py-2.5 rounded-xl border-2 border-[#066699]/30 text-sm font-bold focus:outline-none focus:border-[#066699] w-full sm:w-64">
-                        <a href="pages/directory.html" class="bg-[#066699] text-white font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm text-center whitespace-nowrap">આખી ડિરેક્ટરી જુઓ →</a>
+                        <input type="text" id="searchInput" placeholder="શહેર / નામ લખો (દા.ત. Gandhinagar)..." class="px-4 py-2.5 rounded-xl border-2 border-[#066699]/30 text-sm font-bold focus:outline-none focus:border-[#066699] w-full sm:w-64">
+                        <select id="categoryFilter" class="px-3 py-2.5 rounded-xl border-2 border-[#066699]/30 text-sm font-bold bg-white">
+                            <option value="all">બધી કેટેગરી (All)</option>
+                            <option value="Animal Trust">🏛️ ટ્રસ્ટ / NGO</option>
+                            <option value="24x7 Seva & Rescue">🚨 24x7 સેવા</option>
+                            <option value="Daily Seva Creator">🎬 FB/Insta ક્રિએટર</option>
+                            <option value="Vet Doctor">🩺 વેટરનરી ડોક્ટર</option>
+                        </select>
+                        <a href="pages/directory.html" class="bg-[#066699] text-white font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm text-center whitespace-nowrap">આખી ડિરેક્ટરી →</a>
                     </div>
                 </div>
 
-                <!-- Dynamic Cards Grid (Loads from Google Apps Script / config.js) -->
-                <div id="trustDirectoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="col-span-full text-center py-8 text-slate-500 font-bold">લોડ થઈ રહ્યું છે...</div>
-                </div>
+                <!-- Dynamic Cards Grid (Loaded securely by assets/js/directory.js) -->
+                <div id="dirState" class="text-center py-6 text-slate-500 font-bold">લોડ થઈ રહ્યું છે...</div>
+                <div id="trustDirectoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
 
             <!-- Register CTA Banner -->
@@ -519,7 +495,7 @@
                 <div class="text-center lg:text-left">
                     <span class="bg-amber-400 text-slate-950 text-xs font-black px-3.5 py-1 rounded-full uppercase">🏛️ રજિસ્ટ્રેશન પોર્ટલ (મફત)</span>
                     <h3 class="text-xl sm:text-3xl font-black mt-2 mb-1">તમારી ગૌશાળા, ડોગ કેર, ટ્રસ્ટ કે Insta ID ને ઉમેરો!</h3>
-                    <p class="text-xs sm:text-base text-sky-100">Admin Approval પછી તમારું કાર્ડ ફોટા અને Insta/FB લિંક સાથે અહીં લાઈવ દેખાશે.</p>
+                    <p class="text-xs sm:text-base text-sky-100">રજિસ્ટ્રેશન થતા જ તમારું કાર્ડ ફોટા અને Insta/FB લિંક સાથે અહીં લાઈવ દેખાશે.</p>
                 </div>
                 <div class="flex flex-wrap gap-2.5 justify-center">
                     <a href="pages/trust-register.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-6 py-3.5 rounded-2xl shadow-xl text-sm">➕ રજિસ્ટ્રેશન કરો →</a>
@@ -580,125 +556,74 @@
             </div>
         </div>
     </section>
-    <!-- INSTAGRAM REELS AUTO-SCROLLING MARQUEE SECTION -->
-<section id="insta-reels-marquee" class="py-12 bg-gradient-to-b from-[#f4f9fc] to-white border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 text-center mb-6">
-        <span class="bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs font-black px-4 py-1.5 rounded-full uppercase inline-block shadow">
-            <i class="fa-brands fa-instagram mr-1"></i> @jivsevak Reels
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-1">
-            અમારા Instagram સેવા વિડિયો &amp; રીલ્સ
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600">
-            માઉસ/આંગળી મૂકતાં વિડિયો ઊભા રહી જશે • ક્લિક કરીને સીધું Instagram પર જુઓ!
-        </p>
-    </div>
 
-    <div class="marquee-wrapper py-3">
-        <div class="marquee-content gap-4 items-stretch" style="animation-duration: 38s;">
-            
-            <!-- Reel Card 1 -->
-            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-               class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
-                <div class="relative h-64 bg-slate-900">
-                    <img src="assets/images/jivsevak-poster-bg.png" alt="JivSevak Reel 1" class="w-full h-full object-cover opacity-90">
-                    <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                        <i class="fa-solid fa-play mr-0.5"></i> Reel
-                    </span>
-                </div>
-                <div class="p-3 whitespace-normal">
-                    <h4 class="text-xs sm:text-sm font-black text-slate-900">શ્વાન &amp; ગલુડિયા દૂધ-રોટલી સેવા</h4>
-                    <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
-                </div>
-            </a>
-
-            <!-- Reel Card 2 -->
-            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-               class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
-                <div class="relative h-64 bg-slate-900">
-                    <img src="assets/images/jivsevak-og-banner.png" alt="JivSevak Reel 2" class="w-full h-full object-cover opacity-90">
-                    <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                        <i class="fa-solid fa-play mr-0.5"></i> Reel
-                    </span>
-                </div>
-                <div class="p-3 whitespace-normal">
-                    <h4 class="text-xs sm:text-sm font-black text-slate-900">ગૌસેવા &amp; વાનર ફળાહાર સેવા</h4>
-                    <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
-                </div>
-            </a>
-
-            <!-- Reel Card 3 -->
-            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-               class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
-                <div class="relative h-64 bg-slate-900">
-                    <img src="assets/images/jivsevak-logo.jpg" alt="JivSevak Reel 3" class="w-full h-full object-cover opacity-90">
-                    <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                        <i class="fa-solid fa-play mr-0.5"></i> Reel
-                    </span>
-                </div>
-                <div class="p-3 whitespace-normal">
-                    <h4 class="text-xs sm:text-sm font-black text-slate-900">પક્ષી ચણ &amp; પાણીના કુંડા અભિયાન</h4>
-                    <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
-                </div>
-            </a>
-
-            <!-- Reel Card 4 -->
-            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-               class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
-                <div class="relative h-64 bg-slate-900">
-                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" alt="JivSevak Reel 4" class="w-full h-full object-cover opacity-90">
-                    <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                        <i class="fa-solid fa-play mr-0.5"></i> Reel
-                    </span>
-                </div>
-                <div class="p-3 whitespace-normal">
-                    <h4 class="text-xs sm:text-sm font-black text-slate-900">શિયાળામાં અબોલ જીવો માટે આશરો</h4>
-                    <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
-                </div>
-            </a>
-
-            <!-- Duplicate Cards for Seamless Infinite Loop -->
-            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-               class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
-                <div class="relative h-64 bg-slate-900">
-                    <img src="assets/images/jivsevak-poster-bg.png" alt="JivSevak Reel 1" class="w-full h-full object-cover opacity-90">
-                    <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                        <i class="fa-solid fa-play mr-0.5"></i> Reel
-                    </span>
-                </div>
-                <div class="p-3 whitespace-normal">
-                    <h4 class="text-xs sm:text-sm font-black text-slate-900">શ્વાન &amp; ગલુડિયા દૂધ-રોટલી સેવા</h4>
-                    <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
-                </div>
-            </a>
-
-            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-               class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
-                <div class="relative h-64 bg-slate-900">
-                    <img src="assets/images/jivsevak-og-banner.png" alt="JivSevak Reel 2" class="w-full h-full object-cover opacity-90">
-                    <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-                        <i class="fa-solid fa-play mr-0.5"></i> Reel
-                    </span>
-                </div>
-                <div class="p-3 whitespace-normal">
-                    <h4 class="text-xs sm:text-sm font-black text-slate-900">ગૌસેવા &amp; વાનર ફળાહાર સેવા</h4>
-                    <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
-                </div>
-            </a>
-
+    <!-- 10. INSTAGRAM REELS AUTO-SCROLLING MARQUEE SECTION -->
+    <section id="insta-reels-marquee" class="py-12 bg-gradient-to-b from-[#f4f9fc] to-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-6">
+            <span class="bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs font-black px-4 py-1.5 rounded-full uppercase inline-block shadow">
+                <i class="fa-brands fa-instagram mr-1"></i> @jivsevak Reels
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-1">
+                અમારા Instagram સેવા વિડિયો &amp; રીલ્સ
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+                માઉસ/આંગળી મૂકતાં વિડિયો ઊભા રહી જશે • ક્લિક કરીને સીધું Instagram પર જુઓ!
+            </p>
         </div>
-    </div>
 
-    <div class="text-center mt-5">
-        <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer"
-           class="bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-black px-6 py-3 rounded-full text-xs sm:text-sm shadow-lg inline-flex items-center gap-2 hover:opacity-95 transition">
-            <i class="fa-brands fa-instagram text-base"></i> બધા Reels Instagram પર જુઓ →
-        </a>
-    </div>
-</section>
+        <div class="marquee-wrapper py-3">
+            <div class="marquee-content gap-4 items-stretch" style="animation-duration: 38s;">
+                <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer" class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
+                    <div class="relative h-64 bg-slate-900">
+                        <img src="assets/images/jivsevak-poster-bg.png" alt="JivSevak Reel 1" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-play mr-0.5"></i> Reel</span>
+                    </div>
+                    <div class="p-3 whitespace-normal">
+                        <h4 class="text-xs sm:text-sm font-black text-slate-900">શ્વાન &amp; ગલુડિયા દૂધ-રોટલી સેવા</h4>
+                        <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer" class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
+                    <div class="relative h-64 bg-slate-900">
+                        <img src="assets/images/jivsevak-og-banner.png" alt="JivSevak Reel 2" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-play mr-0.5"></i> Reel</span>
+                    </div>
+                    <div class="p-3 whitespace-normal">
+                        <h4 class="text-xs sm:text-sm font-black text-slate-900">ગૌસેવા &amp; વાનર ફળાહાર સેવા</h4>
+                        <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer" class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
+                    <div class="relative h-64 bg-slate-900">
+                        <img src="assets/images/jivsevak-logo.jpg" alt="JivSevak Reel 3" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-play mr-0.5"></i> Reel</span>
+                    </div>
+                    <div class="p-3 whitespace-normal">
+                        <h4 class="text-xs sm:text-sm font-black text-slate-900">પક્ષી ચણ &amp; પાણીના કુંડા અભિયાન</h4>
+                        <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer" class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 hover:scale-105 hover:border-pink-500 transition block text-left">
+                    <div class="relative h-64 bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" alt="JivSevak Reel 4" class="w-full h-full object-cover opacity-90">
+                        <span class="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-play mr-0.5"></i> Reel</span>
+                    </div>
+                    <div class="p-3 whitespace-normal">
+                        <h4 class="text-xs sm:text-sm font-black text-slate-900">શિયાળામાં અબોલ જીવો માટે આશરો</h4>
+                        <span class="text-[11px] font-bold text-pink-600">@jivsevak • Instagram પર જુઓ →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
 
+        <div class="text-center mt-5">
+            <a href="https://www.instagram.com/jivsevak/reels/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-black px-6 py-3 rounded-full text-xs sm:text-sm shadow-lg inline-flex items-center gap-2 hover:opacity-95 transition">
+                <i class="fa-brands fa-instagram text-base"></i> બધા Reels Instagram પર જુઓ →
+            </a>
+        </div>
+    </section>
 
-    <!-- 10. FOOTER -->
+    <!-- 11. FOOTER -->
     <footer class="bg-[#033552] text-sky-100 py-10 px-4 text-center border-t-4 border-amber-400">
         <div class="max-w-5xl mx-auto">
             <h3 class="text-xl sm:text-2xl font-black text-white mb-1">JivSevak Parivar & JivSevak Development 🐾</h3>
@@ -735,18 +660,24 @@
         </div>
     </footer>
 
-    <!-- GLOBAL CONFIG -->
-    <script src="assets/js/config.js"></script>
+    <!-- TRUST & SEVA CREATOR DETAIL POPUP MODAL (Hover + Click Full Details + Direct Instagram) -->
+    <div id="trustDetailModal" class="hidden fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeDetailModal()">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl relative border-2 border-[#066699]">
+            <button id="modalCloseBtn" onclick="closeDetailModal()" class="absolute top-3 right-3 w-8 h-8 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 rounded-full font-black">✕</button>
+            <img id="modalImg" src="assets/images/jivsevak-logo.jpg" alt="Logo" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-2 border-[#066699]">
+            <div id="modalId" class="text-center text-xs font-black text-slate-500 mb-1"></div>
+            <h3 id="modalTitle" class="text-center text-xl font-black text-slate-900 mb-3"></h3>
+            <div id="modalInfo" class="text-sm text-slate-700 space-y-1"></div>
+        </div>
+    </div>
 
-    <!-- DYNAMIC SYNC + DIRECTORY + TRANSLATIONS -->
+    <!-- SCRIPTS (EXACT SECURE ORDER) -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/security.js"></script>
+    <script src="assets/js/directory.js"></script>
+
     <script>
-        const GOOGLE_SCRIPT_URL = (typeof JIVSEVAK_CONFIG !== "undefined" && JIVSEVAK_CONFIG.API_URL && JIVSEVAK_CONFIG.API_URL.startsWith("http"))
-            ? JIVSEVAK_CONFIG.API_URL
-            : "https://script.google.com/macros/s/AKfycbyyvq-9Fn5ELzzjaVJA45smi_PDK25IZTcUo50JlBwW-xxGzaz2orbpFegL30hepmi8/exec";
-        const ECOSYSTEM_TOKEN = "JIVSEVAK_SECURE_TOKEN_2026";
         let currentActiveLang = "gu";
-        let activeDirCategory = "ALL";
-        let allDirectoryEntries = [];
 
         // Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
@@ -754,120 +685,12 @@
         if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-        // 1. Live Data Sync (Followers, Daily Poster, Daily Thought & Directory)
-        async function syncDynamicHomeData() {
-            try {
-                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=all`);
-                const json = await res.json();
-                if (json && json.success) {
-                    const s = json.settings || {};
-                    if (s.insta_followers) document.getElementById("liveInstaCount").textContent = s.insta_followers;
-                    if (s.fb_followers) document.getElementById("liveFbCount").textContent = s.fb_followers;
-                    if (s.yt_followers) document.getElementById("liveYtCount").textContent = s.yt_followers;
-                    if (s.daily_thought) document.getElementById("liveDailyThought").textContent = s.daily_thought;
-                    if (s.daily_poster_url) document.getElementById("liveDailyPoster").src = s.daily_poster_url;
-
-                    if (Array.isArray(json.directory)) {
-                        allDirectoryEntries = json.directory;
-                        renderHomeDirectory();
-                    }
-                }
-            } catch (e) {
-                console.warn("Home sync fallback:", e);
-                renderHomeDirectory();
-            }
-        }
-
-        function setDirCategory(cat, btn) {
-            activeDirCategory = cat;
-            document.querySelectorAll('.dir-pill').forEach(p => p.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            renderHomeDirectory();
-        }
-
-        function extractInstaHandle(url) {
-            if (!url) return "";
-            const m = url.match(/instagram\.com\/([^\/?#]+)/i);
-            return m && m[1] ? "@" + m[1] : "";
-        }
-
-        function copyTag(tag) {
-            navigator.clipboard?.writeText(tag);
-            alert(`✅ ${tag} કોપી થઈ ગયું છે! હવે Instagram પોસ્ટ/રીલમાં તેને પેસ્ટ કરીને ટેગ કરો.`);
-        }
-
-        function renderHomeDirectory() {
-            const grid = document.getElementById("trustDirectoryGrid");
-            const countEl = document.getElementById("homeDirCount");
-            const q = (document.getElementById("citySearchInput")?.value || "").toLowerCase().trim();
-
-            const list = allDirectoryEntries.filter(item => {
-                const matchCat = activeDirCategory === "ALL" || (item.category || "").toLowerCase() === activeDirCategory.toLowerCase();
-                const matchQ = !q ||
-                    (item.name || "").toLowerCase().includes(q) ||
-                    (item.city || "").toLowerCase().includes(q) ||
-                    (item.trustName || "").toLowerCase().includes(q) ||
-                    (item.id || "").toLowerCase().includes(q);
-                return matchCat && matchQ;
-            });
-
-            if (countEl) countEl.textContent = list.length;
-
-            if (list.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-slate-50 border-2 border-dashed border-[#066699]/30 rounded-2xl p-8 text-center">
-                        <div class="text-3xl mb-2">🐄🐾🕊️</div>
-                        <h4 class="text-lg font-black text-[#066699] mb-1">આ કેટેગરીમાં હજુ કોઈ એન્ટ્રી નથી!</h4>
-                        <p class="text-xs text-slate-600 mb-4">તમારી ગૌશાળા, ડોગ કેર, ટ્રસ્ટ કે જીવસેવક ID ને અહીં સૌથી પહેલા જોડો.</p>
-                        <a href="pages/trust-register.html" class="bg-rose-600 text-white font-black px-5 py-2.5 rounded-full text-xs">➕ રજિસ્ટ્રેશન કરો</a>
-                    </div>`;
-                return;
-            }
-
-            grid.innerHTML = list.slice(0, 9).map(item => {
-                const photo = item.photoUrl && item.photoUrl.trim() ? item.photoUrl : "assets/images/jivsevak-og-banner.png";
-                const tag = extractInstaHandle(item.instagram);
-                return `
-                    <div class="bg-[#f4f9fc] rounded-2xl overflow-hidden border border-slate-200 seva-card flex flex-col">
-                        <div class="h-44 overflow-hidden relative bg-slate-200">
-                            <img src="${photo}" alt="${item.name}" onerror="this.src='assets/images/jivsevak-og-banner.png'" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 bg-[#066699] text-white text-[10px] font-black px-2.5 py-1 rounded-full">${item.category || "Seva"}</span>
-                            <span class="absolute top-2.5 right-2.5 bg-white text-emerald-700 text-[10px] font-black px-2 py-0.5 rounded-full shadow">✔ ${item.id}</span>
-                        </div>
-                        <div class="p-4 flex flex-col flex-1">
-                            <h4 class="text-base font-black text-slate-900 mb-1">${item.name}</h4>
-                            <div class="text-xs font-bold text-[#066699] mb-1.5">📍 ${item.city || "Gujarat"} • 👥 ${item.followers || "N/A"}</div>
-                            <p class="text-xs text-slate-600 mb-3 line-clamp-2">${item.activity || "જીવદયા અને નિઃસ્વાર્થ સેવા કાર્ય."}</p>
-                            <div class="mt-auto flex flex-wrap gap-1.5">
-                                ${item.instagram ? `<a href="${item.instagram}" target="_blank" class="flex-1 text-center bg-pink-600 text-white py-1.5 rounded-lg text-[11px] font-black">Insta</a>` : ""}
-                                ${item.facebook ? `<a href="${item.facebook}" target="_blank" class="flex-1 text-center bg-blue-600 text-white py-1.5 rounded-lg text-[11px] font-black">FB</a>` : ""}
-                                ${item.youtube ? `<a href="${item.youtube}" target="_blank" class="flex-1 text-center bg-red-600 text-white py-1.5 rounded-lg text-[11px] font-black">YT</a>` : ""}
-                                ${tag ? `<button onclick="copyTag('${tag}')" class="w-full bg-amber-100 text-amber-900 border border-amber-300 py-1 rounded-lg text-[10px] font-black">📋 Tag કોપી કરો: ${tag}</button>` : ""}
-                            </div>
-                        </div>
-                    </div>`;
-            }).join('');
-        }
-
         function shareDailyThought() {
             const txt = document.getElementById("liveDailyThought").textContent;
             window.open(`https://wa.me/?text=${encodeURIComponent(txt + "\n\n🙏 https://jivsevak.github.io/")}`, "_blank");
         }
 
-        // Visitor Counter
-        async function trackSiteVisit() {
-            try {
-                const res = await fetch(GOOGLE_SCRIPT_URL + "?action=visit");
-                const data = await res.json();
-                if (data && data.visits) {
-                    const formatted = Number(data.visits).toLocaleString('en-IN');
-                    document.getElementById('visitorCountText').innerText = formatted;
-                    document.getElementById('footerVisitorCount').innerText = formatted;
-                }
-            } catch (e) {}
-        }
-
-        // Ecosystem Form Submit
+        // Ecosystem Form Submit (Secured with Token & Honeypot)
         async function submitEcosystemForm(e, statusElementId) {
             e.preventDefault();
             const form = e.target;
@@ -875,7 +698,7 @@
             if (form.querySelector("[name='hp_trap']")?.value) return;
 
             const payload = {
-                token: ECOSYSTEM_TOKEN,
+                token: window.JIVSEVAK_CONFIG?.ECOSYSTEM_TOKEN || "JIVSEVAK_SECURE_TOKEN_2026",
                 name: form.querySelector("[name='name']").value.trim(),
                 phone: form.querySelector("[name='phone']").value.replace(/\D/g, '').slice(-10),
                 city: form.querySelector("[name='city']").value.trim(),
@@ -885,11 +708,16 @@
             };
             statusEl.innerHTML = `<span class="text-blue-700">⏳ સેવ થઈ રહ્યું છે...</span>`;
             try {
-                await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+                await fetch(window.JIVSEVAK_CONFIG.API_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
                 form.reset();
-                statusEl.innerHTML = `<div class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-lg mt-2">✅ આભાર! તમારી વિગત નોંધાઈ ગઈ છે.</div>`;
+                statusEl.innerHTML = `<div class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-lg mt-2">✅ આભાર! તમારી વિગત સુરક્ષિત રીતે નોંધાઈ ગઈ છે.</div>`;
             } catch (err) {
-                statusEl.innerHTML = `<span class="text-red-600">⚠️ ફરી પ્રયત્ન કરો.</span>`;
+                statusEl.innerHTML = `<span class="text-red-600">⚠️ નેટવર્ક એરર, ફરી પ્રયત્ન કરો.</span>`;
             }
         }
 
@@ -907,7 +735,55 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(quotes[quoteIdx] + "\n\n🌐 https://jivsevak.github.io/")}`, '_blank');
         }
 
-        // 3-Language Switcher
+        // Complete 3-Language Switcher (GU / HI / EN)
+        const translations = {
+            gu: {
+                brand_name: "જીવસેવક પરિવાર",
+                brand_tagline: "🙏 સેવા • 📂 ડિરેક્ટરી • 🎨 પોસ્ટર • 🤖 AI ડેમો • 🍔 ફ્રેન્ચાઇઝી",
+                nav_home: "🏠 મુખ્ય પૃષ્ઠ (Home)",
+                nav_trust_reg: "🏛️ Trust Reg.",
+                hero_badge: "✨ \"જે પણ નાની સેવા કરે, એ દરેક વ્યક્તિ જીવસેવક છે\" ✨",
+                hero_title: "તમારા પૈસા, તમારી સેવા, તમારા પરિવાર સાથે<br><span class='text-amber-300'>ગામે-ગામ અને વિશ્વભરમાં ફ્રી જીવસેવા!</span>",
+                hero_desc: "<strong>JivSevak Parivar</strong> સાથે ફ્રીમાં અબોલ જીવોની સેવા કરો, તમારા શહેરના <strong>ગૌશાળા, ડોગ કેર, ટ્રસ્ટ & FB/Insta સેવા ક્રિએટર્સ</strong> સાથે જોડાવો અને <strong>JivSevak Development</strong> દ્વારા ફ્રી AI સેમિનાર, લો-કોસ્ટ ફૂડ ફ્રેન્ચાઇઝી, નવો બિઝનેસ, સ્ટુડન્ટ સપોર્ટ અને ડેઈલી હેલ્થ માર્ગદર્શન મેળવો.",
+                vision_heading: "તમારા પૈસા, તમારી સેવા, તમારા પરિવાર સાથે!",
+                vision_sub: "અમારો સંકલ્પ કોઈ સંસ્થા કે વ્યક્તિ પાસેથી ફંડ ઉઘરાવવાનો નથી, પરંતુ વિશ્વના ખૂણે-ખૂણે વસતા દરેક પરિવારને પોતાના હાથે સેવા કરવા માટે પ્રેરિત કરવાનો છે.",
+                family_heading: "બાળકો સાથે સેવા કરો — <span class='text-[#066699]'>માત્ર ૧ મહિનામાં</span> પરિવાર, આરોગ્ય, નોકરી અને બિઝનેસમાં સકારાત્મક બદલાવ જુઓ!",
+                family_sub: "આ કોઈ પૈસાવાળું પેકેજ નથી, પરંતુ જીવસેવક પરિવારનો <strong>૧૦૦% ફ્રી જીવન-પરિવર્તન સંકલ્પ</strong> છે!",
+                seva_heading: "આપણી રોજિંદી અને નિઃસ્વાર્થ જીવસેવાઓ",
+                biz_heading: "તમારા સપનાના બિઝનેસને હકીકતમાં બદલો — <span class='text-amber-300'>Idea થી App & Website સુધી!</span>"
+            },
+            hi: {
+                brand_name: "जीवसेवक परिवार",
+                brand_tagline: "🙏 सेवा • 📂 डायरेक्टरी • 🎨 पोस्टर • 🤖 AI डेमो • 🍔 फ्रेंचाइज़ी",
+                nav_home: "🏠 मुख्य पृष्ठ (Home)",
+                nav_trust_reg: "🏛️ Trust Reg.",
+                hero_badge: "✨ \"जो भी छोटी सेवा करता है, वह हर व्यक्ति जीवसेवक है\" ✨",
+                hero_title: "आपका पैसा, आपकी सेवा, आपके परिवार के साथ<br><span class='text-amber-300'>गांव-गांव और विश्वभर में फ्री जीवसेवा!</span>",
+                hero_desc: "<strong>JivSevak Parivar</strong> के साथ फ्री में जीवसेवा करें, अपने शहर के <strong>गौशाला, डॉग केयर, ट्रस्ट और FB/Insta सेवा क्रिएटर्स</strong> से जुड़ें और फ्री AI सेमिनार, फूड फ्रेंचाइज़ी, बिज़नेस और स्टूडेंट सपोर्ट पाएं।",
+                vision_heading: "आपका पैसा, आपकी सेवा, आपके परिवार के साथ!",
+                vision_sub: "हमारा संकल्प किसी से फंड इकट्ठा करना नहीं, बल्कि हर परिवार को अपने हाथों से सेवा करने के लिए प्रेरित करना है।",
+                family_heading: "बच्चों के साथ सेवा करें — <span class='text-[#066699]'>सिर्फ १ महीने में</span> परिवार, स्वास्थ्य, नौकरी और बिज़नेस में सकारात्मक बदलाव देखें!",
+                family_sub: "यह कोई पैसों वाला पैकेज नहीं, बल्कि जीवसेवक परिवार का <strong>१००% फ्री जीवन-परिवर्तन संकल्प</strong> है!",
+                seva_heading: "हमारी रोज़ाना की निःस्वार्थ जीवसेवाएं",
+                biz_heading: "अपने सपनों के बिज़नेस को हकीकत में बदलें — <span class='text-amber-300'>Idea से App & Website तक!</span>"
+            },
+            en: {
+                brand_name: "JivSevak Family",
+                brand_tagline: "🙏 Seva • 📂 Directory • 🎨 Poster • 🤖 AI Demo • 🍔 Franchise",
+                nav_home: "🏠 Home",
+                nav_trust_reg: "🏛️ Trust Reg.",
+                hero_badge: "✨ \"Anyone who does even a small act of service is a JivSevak\" ✨",
+                hero_title: "Your Money, Your Seva, With Your Family<br><span class='text-amber-300'>World-Wide Free Animal Welfare Movement!</span>",
+                hero_desc: "Join <strong>JivSevak Parivar</strong> for free animal welfare, connect with <strong>Gaushalas, Dog Care, Trusts & Seva Creators</strong>, and access free AI seminars, low-cost food franchise, startup business, and student support.",
+                vision_heading: "Your Money, Your Seva, With Your Own Family!",
+                vision_sub: "Our mission is not to collect money, but to inspire every household to feed and care for voiceless lives with their own hands.",
+                family_heading: "Serve With Your Kids — Experience Positive Transformation in <span class='text-[#066699]'>Relations, Health, Job & Business</span> in Just 1 Month!",
+                family_sub: "This is not a paid package, but JivSevak Family's <strong>100% Free Life-Transformation Pledge</strong>!",
+                seva_heading: "Our Daily & Selfless Animal Welfare Sevas",
+                biz_heading: "Turn Your Dream Business Into Reality — <span class='text-amber-300'>From Idea to App & Website!</span>"
+            }
+        };
+
         function setLanguage(lang) {
             currentActiveLang = lang;
             ['gu', 'hi', 'en'].forEach(l => {
@@ -916,11 +792,14 @@
                 btn.classList.toggle('active', l === lang);
                 btn.classList.toggle('text-[#066699]', l !== lang);
             });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
             document.documentElement.lang = lang;
         }
-
-        syncDynamicHomeData();
-        trackSiteVisit();
     </script>
 </body>
 </html>
