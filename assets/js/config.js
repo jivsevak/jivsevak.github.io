@@ -1,27 +1,30 @@
 /* JivSevak Global Configuration - assets/js/config.js */
 
 const JIVSEVAK_CONFIG = {
-  // Google Apps Script Web App Deploy URL (અહીં તમારી સાચી URL મૂકો)
-  API_URL: "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
+  // Google Apps Script Web App Deploy URL (સાચી લાઈવ URL)
+  API_URL: "https://script.google.com/macros/s/AKfycbyyvq-9Fn5ELzzjaVJA45smi_PDK25IZTcUo50JlBwW-xxGzaz2orbpFegL30hepmi8/exec",
 
-  // Admin Panel Password (જરૂર મુજબ બદલી શકો છો)
-  ADMIN_PASSWORD: "Jivsevak@2026",
+  // નવા વેબસાઇટ ફોર્મ્સ (AI, Franchise, Career, Cyber, Seva) માટે સિક્યુરિટી ટોકન
+  ECOSYSTEM_TOKEN: "JIVSEVAK_SECURE_TOKEN_2026",
 
-  // Default Brand Details
-  BRAND_NAME: "JivSevak Family",
+  // Brand & Contact Details
+  BRAND_NAME: "JivSevak Parivar",
   WEBSITE_URL: "https://jivsevak.github.io/",
   INSTAGRAM_HANDLE: "@jivsevak",
-  DEFAULT_BANNER: "../assets/images/jivsevak-og-banner.png",
-  DEFAULT_LOGO: "../assets/images/jivsevak-logo.jpg",
+  ADMIN_WHATSAPP: "917874637877",
+  DEFAULT_BANNER: "assets/images/jivsevak-og-banner.png",
+  DEFAULT_LOGO: "assets/images/jivsevak-logo.jpg",
 
-  // Default Live Stats
+  // Default Live Stats (API લોડ થાય ત્યાં સુધી બતાવવા માટે)
   DEFAULT_STATS: {
-    insta_followers: "17K+",
-    fb_followers: "11K+",
-    yt_followers: "5K+",
-    family_count: "100 +",
+    insta_followers: "16.3K+",
+    fb_followers: "23K+",
+    yt_followers: "230+",
+    family_count: "100K+",
     daily_thought: "લોકો કહે છે આ દેખાડો છે... પણ જો મારા દેખાડાથી કોઈ ભૂખ્યા બેજુબાનનું પેટ ભરાતું હોય, તો હું આ દેખાડો આખી જિંદગી કરીશ! 🙏"
   }
 };
 
+// બધી જ JS ફાઇલોમાં સરળતાથી વાપરવા માટે Global Export
+window.JIVSEVAK_CONFIG = JIVSEVAK_CONFIG;
 window.API_URL = JIVSEVAK_CONFIG.API_URL;
