@@ -1,1 +1,522 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel | JivSevak Property</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #ef6c00;
+      --danger: #b91c1c;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar a, .topbar button {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 14px 40px; }
 
+    /* Login Card */
+    .login-card {
+      max-width: 400px;
+      margin: 70px auto;
+      background: var(--card);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .login-card h2 { color: var(--primary); margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .login-card input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Admin Toolbar */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--card);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-box .num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .toolbar input, .toolbar select {
+      padding: 9px 11px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .toolbar input { flex: 1; min-width: 180px; }
+
+    /* Cards / Table */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: #6b7280;
+    }
+    .badge.Pending { background: #d97706; }
+    .badge.Approved { background: #16a34a; }
+    .badge.Sold, .badge.Rented { background: #2563eb; }
+    .badge.feat { background: #7c3aed; margin-left: 4px; }
+
+    .item-meta { font-size: 13px; color: #374151; margin-bottom: 8px; }
+    .item-meta div { margin-bottom: 3px; }
+    .media-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .media-row a {
+      font-size: 12px;
+      text-decoration: none;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 10px;
+    }
+    .a-btn {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .a-approve { background: #16a34a; }
+    .a-edit { background: #0284c7; }
+    .a-feat { background: #7c3aed; }
+    .a-sold { background: #334155; }
+    .a-del { background: #b91c1c; }
+
+    /* Edit Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 100;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal {
+      max-width: 600px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .modal h3 { color: var(--primary); margin-bottom: 12px; }
+    .m-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .m-full { grid-column: 1 / -1; }
+    .modal label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .m-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="font-weight:800;font-size:16px;">🔐 JivSevak Property Admin</div>
+    <div style="display:flex;gap:8px;">
+      <a href="property.html" target="_blank">Live Site</a>
+      <button onclick="logout()" id="logoutBtn" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login View -->
+    <div class="login-card" id="loginView">
+      <h2>Admin Login</h2>
+      <p>ફક્ત અધિકૃત JivSevak Admin માટે</p>
+      <input type="password" id="pinInput" placeholder="Admin PIN નાખો" />
+      <button class="btn-primary" onclick="loginAdmin()">Login કરો</button>
+      <div id="loginErr" style="color:#b91c1c;font-size:13px;margin-top:10px;font-weight:600;"></div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="adminView" style="display:none;">
+      <div class="stats-row">
+        <div class="stat-box"><div class="num" id="stTotal">0</div><div class="lbl">કુલ પ્રોપર્ટી</div></div>
+        <div class="stat-box"><div class="num" id="stPending" style="color:#d97706;">0</div><div class="lbl">Pending (બાકી)</div></div>
+        <div class="stat-box"><div class="num" id="stApproved" style="color:#16a34a;">0</div><div class="lbl">Approved (લાઈવ)</div></div>
+        <div class="stat-box"><div class="num" id="stFeatured" style="color:#7c3aed;">0</div><div class="lbl">Featured (Marquee)</div></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="aSearch" placeholder="સર્ચ: ID, એરિયા, નામ, ફોન..." oninput="renderAdmin()" />
+        <select id="aStatus" onchange="renderAdmin()">
+          <option value="">બધા Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Sold">Sold</option>
+          <option value="Rented">Rented</option>
+        </select>
+        <button class="a-btn a-edit" onclick="loadAdminData()">🔄 Refresh</button>
+      </div>
+
+      <div class="admin-grid" id="adminGrid">લોડ થઈ રહ્યું છે...</div>
+    </div>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-bg" id="editModal">
+    <div class="modal">
+      <h3>✏️ Property Edit (<span id="eIdLabel"></span>)</h3>
+      <input type="hidden" id="eId" />
+      <div class="m-grid">
+        <div>
+          <label>Type</label>
+          <select id="eType"><option value="Buy/Sell">Buy/Sell</option><option value="Rent">Rent</option></select>
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="eCategory">
+            <option>Flat / Apartment</option><option>Tenament / Villa</option>
+            <option>Shop / Office</option><option>Plot / Land</option>
+          </select>
+        </div>
+        <div>
+          <label>City</label>
+          <select id="eCity"><option>Gandhinagar</option><option>Ahmedabad</option></select>
+        </div>
+        <div><label>Area</label><input type="text" id="eArea" /></div>
+        <div><label>BHK / Size</label><input type="text" id="eBhk" /></div>
+        <div><label>Price</label><input type="text" id="ePrice" /></div>
+        <div><label>Deposit</label><input type="text" id="eDeposit" /></div>
+        <div>
+          <label>Listed By</label>
+          <select id="eListedBy"><option>Owner</option><option>Builder</option><option>Broker</option></select>
+        </div>
+        <div><label>Contact Name</label><input type="text" id="eName" /></div>
+        <div><label>Phone</label><input type="text" id="ePhone" /></div>
+        <div>
+          <label>Status</label>
+          <select id="eStatus">
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Sold">Sold</option>
+            <option value="Rented">Rented</option>
+          </select>
+        </div>
+        <div>
+          <label>Featured (Marquee)</label>
+          <select id="eFeatured"><option value="No">No</option><option value="Yes">Yes</option></select>
+        </div>
+        <div class="m-full">
+          <label>Description</label>
+          <textarea id="eDesc" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="a-btn" style="background:#6b7280;" onclick="closeModal()">Cancel</button>
+        <button class="a-btn a-approve" onclick="saveEdit()">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script>
+    const API = (window.JIVSEVAK_CONFIG && window.JIVSEVAK_CONFIG.API_URL) || window.API_URL;
+    let adminPin = sessionStorage.getItem("JS_ADMIN_PIN") || "";
+    let allItems = [];
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+    function safeUrl(u) {
+      const s = String(u || "").trim();
+      return (s.startsWith("https://") || s.startsWith("http://")) ? esc(s) : "";
+    }
+
+    if (adminPin) {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("adminView").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+      loadAdminData();
+    }
+
+    async function loginAdmin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!pin) return;
+      document.getElementById("loginErr").textContent = "ચકાસી રહ્યા છીએ...";
+      try {
+        const res = await fetch(`${API}?action=getProperties&all=1&pin=${encodeURIComponent(pin)}`);
+        const data = await res.json();
+        if (!data.success) throw new Error("Invalid PIN");
+        adminPin = pin;
+        sessionStorage.setItem("JS_ADMIN_PIN", pin);
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("adminView").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        allItems = data.properties || [];
+        renderAdmin();
+      } catch (e) {
+        document.getElementById("loginErr").textContent = "❌ ખોટો PIN અથવા API એરર.";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("JS_ADMIN_PIN");
+      location.reload();
+    }
+
+    async function loadAdminData() {
+      document.getElementById("adminGrid").innerHTML = "લોડ થઈ રહ્યું છે... ⏳";
+      try {
+        const res = await fetch(`${API}?action=getProperties&all=1&pin=${encodeURIComponent(adminPin)}`);
+        const data = await res.json();
+        allItems = data.properties || [];
+        renderAdmin();
+      } catch (e) {
+        document.getElementById("adminGrid").innerHTML = "❌ ડેટા લોડ કરવામાં ભૂલ.";
+      }
+    }
+
+    function renderAdmin() {
+      document.getElementById("stTotal").textContent = allItems.length;
+      document.getElementById("stPending").textContent = allItems.filter(x => x.status === "Pending").length;
+      document.getElementById("stApproved").textContent = allItems.filter(x => x.status === "Approved").length;
+      document.getElementById("stFeatured").textContent = allItems.filter(x => String(x.isFeatured).toLowerCase() === "yes").length;
+
+      const q = document.getElementById("aSearch").value.trim().toLowerCase();
+      const st = document.getElementById("aStatus").value;
+
+      const list = allItems.filter(p => {
+        if (st && p.status !== st) return false;
+        if (q) {
+          const hay = `${p.id} ${p.area} ${p.city} ${p.contactName} ${p.phone} ${p.bhkSize}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("adminGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;background:#fff;border-radius:12px;">કોઈ પ્રોપર્ટી મળી નથી.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isFeat = String(p.isFeatured).toLowerCase() === "yes";
+        const pUrl = safeUrl(p.photoUrl), vUrl = safeUrl(p.videoUrl), dUrl = safeUrl(p.pdfUrl);
+        return `
+          <div class="item-card">
+            <div class="item-head">
+              <div>
+                <strong>${esc(p.id)}</strong> • ${esc(p.bhkSize)} ${esc(p.category)}
+              </div>
+              <div>
+                <span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+                ${isFeat ? `<span class="badge feat">⭐ Featured</span>` : ""}
+              </div>
+            </div>
+            <div class="item-meta">
+              <div>📍 <strong>${esc(p.area)}, ${esc(p.city)}</strong> (${esc(p.type)})</div>
+              <div>💰 <strong>${esc(p.price)}</strong> ${p.deposit ? `| ડિપોઝિટ: ${esc(p.deposit)}` : ""}</div>
+              <div>👤 ${esc(p.contactName)} (${esc(p.listedBy)}) | 📞 ${esc(p.phone)}</div>
+              <div style="color:#4b5563;">${esc(p.description)}</div>
+            </div>
+            <div class="media-row">
+              ${pUrl ? `<a href="${pUrl}" target="_blank" rel="noopener">📸 Photo</a>` : ""}
+              ${vUrl ? `<a href="${vUrl}" target="_blank" rel="noopener">🎥 Video</a>` : ""}
+              ${dUrl ? `<a href="${dUrl}" target="_blank" rel="noopener">📄 PDF</a>` : ""}
+            </div>
+            <div class="actions">
+              <button class="a-btn a-approve" onclick="quickUpdate('${esc(p.id)}',{status:'Approved'})">✅ Approve</button>
+              <button class="a-btn a-edit" onclick='openEdit(${JSON.stringify(p).replace(/'/g, "&apos;")})'>✏️ Edit</button>
+              <button class="a-btn a-feat" onclick="quickUpdate('${esc(p.id)}',{isFeatured:'${isFeat ? "No" : "Yes"}'})">${isFeat ? "Unfeature" : "⭐ Feature"}</button>
+              <button class="a-btn a-sold" onclick="quickUpdate('${esc(p.id)}',{status:'${p.type === "Rent" ? "Rented" : "Sold"}'})">${p.type === "Rent" ? "Rented" : "Sold"}</button>
+              <button class="a-btn a-del" onclick="deleteProp('${esc(p.id)}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function quickUpdate(id, fields) {
+      const res = await fetch(API, {
+        method: "POST",
+        body: JSON.stringify({ action: "updateProperty", pin: adminPin, id, ...fields })
+      });
+      const data = await res.json();
+      if (data.status === "success") loadAdminData();
+      else alert("Error: " + (data.message || "Update failed"));
+    }
+
+    async function deleteProp(id) {
+      if (!confirm(`શું તમે ${id} ને કાયમ માટે ડિલીટ કરવા માંગો છો?`)) return;
+      const res = await fetch(API, {
+        method: "POST",
+        body: JSON.stringify({ action: "deleteProperty", pin: adminPin, id })
+      });
+      const data = await res.json();
+      if (data.status === "deleted") loadAdminData();
+      else alert("Error: " + (data.message || "Delete failed"));
+    }
+
+    function openEdit(p) {
+      document.getElementById("eId").value = p.id;
+      document.getElementById("eIdLabel").textContent = p.id;
+      document.getElementById("eType").value = p.type;
+      document.getElementById("eCategory").value = p.category;
+      document.getElementById("eCity").value = p.city;
+      document.getElementById("eArea").value = p.area;
+      document.getElementById("eBhk").value = p.bhkSize;
+      document.getElementById("ePrice").value = p.price;
+      document.getElementById("eDeposit").value = p.deposit || "";
+      document.getElementById("eListedBy").value = p.listedBy;
+      document.getElementById("eName").value = p.contactName;
+      document.getElementById("ePhone").value = p.phone;
+      document.getElementById("eStatus").value = p.status;
+      document.getElementById("eFeatured").value = (String(p.isFeatured).toLowerCase() === "yes") ? "Yes" : "No";
+      document.getElementById("eDesc").value = p.description || "";
+      document.getElementById("editModal").style.display = "block";
+    }
+    function closeModal() { document.getElementById("editModal").style.display = "none"; }
+
+    async function saveEdit() {
+      const payload = {
+        action: "updateProperty",
+        pin: adminPin,
+        id: document.getElementById("eId").value,
+        type: document.getElementById("eType").value,
+        category: document.getElementById("eCategory").value,
+        city: document.getElementById("eCity").value,
+        area: document.getElementById("eArea").value.trim(),
+        bhkSize: document.getElementById("eBhk").value.trim(),
+        price: document.getElementById("ePrice").value.trim(),
+        deposit: document.getElementById("eDeposit").value.trim(),
+        listedBy: document.getElementById("eListedBy").value,
+        contactName: document.getElementById("eName").value.trim(),
+        phone: document.getElementById("ePhone").value.trim(),
+        status: document.getElementById("eStatus").value,
+        isFeatured: document.getElementById("eFeatured").value,
+        description: document.getElementById("eDesc").value.trim()
+      };
+      const res = await fetch(API, { method: "POST", body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (data.status === "success") {
+        closeModal();
+        loadAdminData();
+      } else {
+        alert("Error: " + (data.message || "Save failed"));
+      }
+    }
+  </script>
+</body>
+</html>
