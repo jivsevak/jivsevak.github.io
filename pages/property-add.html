@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>મફત પ્રોપર્ટી લિસ્ટ કરો | JivSevak Property (ગાંધીનગર & અમદાવાદ)</title>
+  <meta name="description" content="JivSevak Property પર ગાંધીનગર (સરગાસણ, અડાલજ, કુડાસણ, રાયસણ) અને અમદાવાદમાં તમારું મકાન, ફ્લેટ, દુકાન કે પ્લોટ મફતમાં વેચવા અથવા ભાડે આપવા લિસ્ટ કરો." />
+  <meta name="keywords" content="JivSevak Property, જીવસેવક પ્રોપર્ટી, Gandhinagar property, Sargasan flat, Adalaj property, Ahmedabad property, free property listing Gujarat" />
+  <link rel="canonical" href="https://jivsevak.github.io/pages/property-add.html" />
+
+  <meta property="og:title" content="JivSevak Property - મફત પ્રોપર્ટી લિસ્ટ કરો" />
+  <meta property="og:description" content="ગાંધીનગર અને અમદાવાદમાં બિલ્ડર, બ્રોકર અને માલિક માટે 100% ફ્રી પ્રોપર્ટી લિસ્ટિંગ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jivsevak.github.io/pages/property-add.html" />
+
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #ef6c00;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(255,255,255,0.18);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .topbar a:hover { background: rgba(255,255,255,0.3); }
+    .container {
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 14px 40px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+    }
+    .hero-head {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #e5e7eb;
+    }
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-head h1 { font-size: 24px; color: var(--primary); margin-bottom: 6px; }
+    .hero-head p { color: var(--muted); font-size: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    label span.req { color: #dc2626; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .upload-box {
+      border: 1.5px dashed #9ca3af;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .upload-box small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .preview-img {
+      max-height: 120px;
+      margin-top: 8px;
+      border-radius: 8px;
+      display: none;
+      border: 1px solid #e5e7eb;
+    }
+    .note-box {
+      background: #fff7ed;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #7c2d12;
+      margin-top: 16px;
+    }
+    .btn-submit {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    #statusMsg {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      display: none;
+      text-align: center;
+    }
+    #statusMsg.ok { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; display: block; }
+    #statusMsg.err { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .hero-head h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="font-weight:700;font-size:17px;">🏠 JivSevak Property</div>
+    <div style="display:flex;gap:8px;">
+      <a href="../index.html">હોમ</a>
+      <a href="property.html">બધી પ્રોપર્ટી જુઓ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="hero-head">
+        <span class="badge">🎉 હાલ 100% ફ્રી લિસ્ટિંગ | ગાંધીનગર & અમદાવાદ</span>
+        <h1>તમારી પ્રોપર્ટી મફતમાં લિસ્ટ કરો</h1>
+        <p>બિલ્ડર, બ્રોકર અથવા માલિક પોતાની પ્રોપર્ટી (વેચાણ / ભાડા માટે) ફોટો, વીડિયો અને PDF સાથે અહીંથી સબમિટ કરી શકે છે. એડમિન વેરિફાય કર્યા પછી વેબસાઈટ પર લાઈવ થશે.</p>
+      </div>
+
+      <form id="propertyForm">
+        <div class="grid">
+          <div>
+            <label for="type">પ્રકાર (Type) <span class="req">*</span></label>
+            <select id="type" required>
+              <option value="Buy/Sell">વેચવા માટે (Sell)</option>
+              <option value="Rent">ભાડે આપવા માટે (Rent)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="category">પ્રોપર્ટી કેટેગરી <span class="req">*</span></label>
+            <select id="category" required>
+              <option value="Flat / Apartment">ફ્લેટ / એપાર્ટમેન્ટ (Flat)</option>
+              <option value="Tenament / Villa">ટેનામેન્ટ / બંગલો / વિલા</option>
+              <option value="Shop / Office">દુકાન / ઓફિસ (Commercial)</option>
+              <option value="Plot / Land">પ્લોટ / જમીન</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="city">શહેર (City) <span class="req">*</span></label>
+            <select id="city" required>
+              <option value="Gandhinagar">ગાંધીનગર (Gandhinagar)</option>
+              <option value="Ahmedabad">અમદાવાદ (Ahmedabad)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="area">વિસ્તાર (Area) <span class="req">*</span></label>
+            <input type="text" id="area" placeholder="દા.ત. સરગાસણ, અડાલજ, કુડાસણ, રાયસણ, ગોતા" required />
+          </div>
+
+          <div>
+            <label for="bhkSize">BHK / સાઈઝ <span class="req">*</span></label>
+            <input type="text" id="bhkSize" placeholder="દા.ત. 2BHK / 1350 Sq.Ft. / 150 વાર" required />
+          </div>
+
+          <div>
+            <label for="price">ભાવ / ભાડું (Price) <span class="req">*</span></label>
+            <input type="text" id="price" placeholder="દા.ત. ₹48 લાખ અથવા ₹15,000 / મહિનો" required />
+          </div>
+
+          <div>
+            <label for="deposit">ડિપોઝિટ (ફક્ત ભાડા માટે)</label>
+            <input type="text" id="deposit" placeholder="દા.ત. ₹30,000 (ન હોય તો ખાલી રાખો)" />
+          </div>
+
+          <div>
+            <label for="listedBy">કોના દ્વારા લિસ્ટ? <span class="req">*</span></label>
+            <select id="listedBy" required>
+              <option value="Owner">માલિક (Owner)</option>
+              <option value="Builder">બિલ્ડર (Builder)</option>
+              <option value="Broker">બ્રોકર / એજન્ટ (Broker)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contactName">સંપર્ક કરનારનું નામ <span class="req">*</span></label>
+            <input type="text" id="contactName" placeholder="તમારું નામ અથવા સ્કીમનું નામ" required />
+          </div>
+
+          <div>
+            <label for="phone">મોબાઈલ / WhatsApp નંબર <span class="req">*</span></label>
+            <input type="tel" id="phone" maxlength="10" pattern="[0-9]{10}" placeholder="10 અંકનો નંબર" required />
+          </div>
+
+          <div class="full upload-box">
+            <label for="photoFile">📸 પ્રોપર્ટી ફોટો અપલોડ કરો (JPG / PNG)</label>
+            <input type="file" id="photoFile" accept="image/*" />
+            <small>સીધો મોબાઈલમાંથી ફોટો પસંદ કરો (મહત્તમ 4 MB). Google Drive માં સુરક્ષિત સેવ થશે.</small>
+            <img id="photoPreview" class="preview-img" alt="Property preview" />
+          </div>
+
+          <div class="upload-box">
+            <label for="videoFile">🎥 પ્રોપર્ટી વીડિયો (વૈકલ્પિક - MP4)</label>
+            <input type="file" id="videoFile" accept="video/*" />
+            <small>નાનો વીડિયો (મહત્તમ 15 MB) અથવા નીચે લિંક મૂકો.</small>
+            <input type="url" id="videoUrl" placeholder="અથવા YouTube/Drive વીડિયો લિંક" style="margin-top:8px;" />
+          </div>
+
+          <div class="upload-box">
+            <label for="pdfFile">📄 બ્રોશર / PDF ડોક્યુમેન્ટ (વૈકલ્પિક)</label>
+            <input type="file" id="pdfFile" accept="application/pdf" />
+            <small>બ્રોશર કે પ્લાન PDF (મહત્તમ 8 MB).</small>
+            <input type="url" id="pdfUrl" placeholder="અથવા PDF ની ડાયરેક્ટ લિંક" style="margin-top:8px;" />
+          </div>
+
+          <div class="full">
+            <label for="description">વધારાની વિગત (Description) <span class="req">*</span></label>
+            <textarea id="description" placeholder="ફર્નિશ્ડ / સેમી-ફર્નિશ્ડ, પાર્કિંગ, લિફ્ટ, ફ્લોર નંબર, મેઈન રોડથી અંતર વગેરે..." required></textarea>
+          </div>
+        </div>
+
+        <div class="note-box">
+          ℹ️ <strong>નોંધ:</strong> તમારી વિગતો સબમિટ થયા પછી <strong>JivSevak Admin</strong> દ્વારા ચકાસીને મંજૂર (Approve) કરવામાં આવશે અને ત્યાર બાદ વેબસાઈટ પર લાઈવ દેખાશે. JivSevak Property ફક્ત માહિતી શેર કરવાનું પ્લેટફોર્મ છે.
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">✅ મફત પ્રોપર્ટી સબમિટ કરો</button>
+        <div id="statusMsg"></div>
+      </form>
+    </div>
+
+    <footer class="footer" id="officialContactFooter">
+      © 2027 <strong>JivSevak Property</strong> | ગાંધીનગર & અમદાવાદ<br />
+      <span id="contactLinks"></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script>
+    // Official Email & Conditional Phone (controlled by config.js)
+    (function () {
+      const cfg = window.JIVSEVAK_CONFIG || {};
+      const parts = [];
+      if (cfg.SHOW_OFFICIAL_EMAIL !== false && cfg.OFFICIAL_EMAIL) {
+        parts.push(`📧 <a href="mailto:${cfg.OFFICIAL_EMAIL}">${cfg.OFFICIAL_EMAIL}</a>`);
+      }
+      if (cfg.SHOW_OFFICIAL_PHONE === true && cfg.OFFICIAL_PHONE) {
+        parts.push(`📞 <a href="tel:+91${cfg.OFFICIAL_PHONE}">+91 ${cfg.OFFICIAL_PHONE}</a>`);
+      }
+      document.getElementById("contactLinks").innerHTML = parts.join(" &nbsp;|&nbsp; ");
+    })();
+
+    // Photo preview
+    document.getElementById("photoFile").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById("photoPreview");
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = ev => { preview.src = ev.target.result; preview.style.display = "block"; };
+        reader.readAsDataURL(file);
+      } else {
+        preview.style.display = "none";
+      }
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("propertyForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const msg = document.getElementById("statusMsg");
+      const apiUrl = (window.JIVSEVAK_CONFIG && window.JIVSEVAK_CONFIG.API_URL) || window.API_URL;
+
+      if (!apiUrl) {
+        msg.className = "err";
+        msg.textContent = "API URL મળી નથી. કૃપા કરીને config.js ચકાસો.";
+        return;
+      }
+
+      const photoFile = document.getElementById("photoFile").files[0];
+      const videoFile = document.getElementById("videoFile").files[0];
+      const pdfFile = document.getElementById("pdfFile").files[0];
+
+      if (photoFile && photoFile.size > 4 * 1024 * 1024) {
+        msg.className = "err"; msg.textContent = "ફોટો 4 MB થી નાનો રાખો."; return;
+      }
+      if (videoFile && videoFile.size > 15 * 1024 * 1024) {
+        msg.className = "err"; msg.textContent = "વીડિયો 15 MB થી નાનો રાખો અથવા લિંક મૂકો."; return;
+      }
+      if (pdfFile && pdfFile.size > 8 * 1024 * 1024) {
+        msg.className = "err"; msg.textContent = "PDF 8 MB થી નાની રાખો અથવા લિંક મૂકો."; return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "અપલોડ થઈ રહ્યું છે... કૃપા કરીને રાહ જુઓ ⏳";
+      msg.style.display = "none";
+
+      try {
+        const [photoBase64, videoBase64, pdfBase64] = await Promise.all([
+          fileToBase64(photoFile),
+          fileToBase64(videoFile),
+          fileToBase64(pdfFile)
+        ]);
+
+        const payload = {
+          action: "addProperty",
+          type: document.getElementById("type").value,
+          category: document.getElementById("category").value,
+          city: document.getElementById("city").value,
+          area: document.getElementById("area").value.trim(),
+          bhkSize: document.getElementById("bhkSize").value.trim(),
+          price: document.getElementById("price").value.trim(),
+          deposit: document.getElementById("deposit").value.trim(),
+          listedBy: document.getElementById("listedBy").value,
+          contactName: document.getElementById("contactName").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          photoBase64: photoBase64,
+          videoBase64: videoBase64,
+          videoUrl: document.getElementById("videoUrl").value.trim(),
+          pdfBase64: pdfBase64,
+          pdfUrl: document.getElementById("pdfUrl").value.trim(),
+          description: document.getElementById("description").value.trim()
+        };
+
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.status === "success") {
+          msg.className = "ok";
+          msg.innerHTML = `🎉 અભિનંદન! તમારી પ્રોપર્ટી સબમિટ થઈ ગઈ છે.<br>પ્રોપર્ટી ID: <strong>${data.id}</strong><br>એડમિન વેરિફાય કર્યા પછી વેબસાઈટ પર લાઈવ દેખાશે.`;
+          document.getElementById("propertyForm").reset();
+          document.getElementById("photoPreview").style.display = "none";
+        } else {
+          throw new Error(data.message || "સબમિટમાં ભૂલ આવી.");
+        }
+      } catch (err) {
+        msg.className = "err";
+        msg.textContent = "❌ ભૂલ: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ મફત પ્રોપર્ટી સબમિટ કરો";
+      }
+    });
+  </script>
+</body>
+</html>
