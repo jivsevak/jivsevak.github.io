@@ -2,7 +2,7 @@
 
 const JIVSEVAK_CONFIG = {
   // Google Apps Script Web App Deploy URL (સાચી લાઈવ URL)
-  API_URL: "https://script.google.com/macros/s/AKfycbyyvq-9Fn5ELzzjaVJA45smi_PDK25IZTcUo50JlBwW-xxGzaz2orbpFegL30hepmi8/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbyap0KhIDl3cpuKipo862YthBEeBLzNVG_EcBZrki4mk11gd1bEV8ieX8CYx1nzkVX0mQ/exec",
 
   // નવા વેબસાઇટ ફોર્મ્સ (AI, Franchise, Career, Cyber, Seva) માટે સિક્યુરિટી ટોકન
   ECOSYSTEM_TOKEN: "JIVSEVAK_SECURE_TOKEN_2026",
