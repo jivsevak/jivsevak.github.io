@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JivSevak Property | ગાંધીનગર & અમદાવાદ ફ્લેટ, મકાન, દુકાન, પ્લોટ (Buy / Sell / Rent)</title>
+  <meta name="description" content="JivSevak Property (જીવસેવક પ્રોપર્ટી) - ગાંધીનગર (સરગાસણ, અડાલજ, કુડાસણ, રાયસણ) અને અમદાવાદમાં મકાન, ફ્લેટ, દુકાન અને પ્લોટ લે-વેચ અને ભાડે મેળવવા માટેનું વિશ્વસનીય પ્લેટફોર્મ." />
+  <meta name="keywords" content="JivSevak Property, જીવસેવક પ્રોપર્ટી, Gandhinagar flat rent, Sargasan property, Adalaj property, Ahmedabad property, buy sell house Gandhinagar, zero brokerage" />
+  <link rel="canonical" href="https://jivsevak.github.io/pages/property.html" />
+
+  <meta property="og:title" content="JivSevak Property - ગાંધીનગર & અમદાવાદ પ્રોપર્ટી ડિરેક્ટરી" />
+  <meta property="og:description" content="વેચાણ અને ભાડા માટે વેરિફાઈડ પ્રોપર્ટી જુઓ અથવા મફતમાં તમારી પ્રોપર્ટી લિસ્ટ કરો." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jivsevak.github.io/pages/property.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "JivSevak Property",
+    "url": "https://jivsevak.github.io/pages/property.html",
+    "email": "jivsevak@gmail.com",
+    "areaServed": ["Gandhinagar", "Sargasan", "Adalaj", "Kudasan", "Raisan", "Ahmedabad"],
+    "description": "Free property listing and discovery directory for Gandhinagar and Ahmedabad."
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #ef6c00;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand { font-size: 18px; font-weight: 800; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.18);
+    }
+    .nav-links a.cta { background: var(--accent); }
+    .nav-links a:hover { opacity: 0.92; }
+
+    .hero {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #e8f5e9, #ffffff);
+      border: 1px solid #c8e6c9;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .hero-box h1 { color: var(--primary); font-size: 24px; margin-bottom: 6px; }
+    .hero-box p { color: #374151; font-size: 14px; }
+
+    .filters {
+      max-width: 1180px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .filter-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .filter-card input, .filter-card select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .count-bar {
+      max-width: 1180px;
+      margin: 0 auto 12px;
+      padding: 0 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid {
+      max-width: 1180px;
+      margin: 0 auto 40px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .p-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .p-img-wrap {
+      position: relative;
+      height: 205px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .p-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .p-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .p-badge.rent { background: #1565c0; }
+    .p-feat {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .p-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .p-price { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .p-deposit { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .p-title { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; color: #111827; }
+    .p-loc { font-size: 13px; color: #374151; margin-bottom: 8px; }
+    .p-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .p-desc {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .media-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .m-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .p-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 42px;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+    }
+    .btn {
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-share { background: #f3f4f6; color: #1f2937; font-size: 15px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+    }
+    .footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-card { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .filter-card { grid-template-columns: 1fr; }
+      .hero-box h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">🏠 JivSevak Property</div>
+    <nav class="nav-links">
+      <a href="../index.html">હોમ</a>
+      <a href="property-add.html" class="cta">+ મફત પ્રોપર્ટી મૂકો</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <h1>ગાંધીનગર & અમદાવાદ પ્રોપર્ટી ડિરેક્ટરી</h1>
+      <p>સરગાસણ, અડાલજ, કુડાસણ, રાયસણ અને અમદાવાદમાં વેરિફાઈડ મકાન, ફ્લેટ, દુકાન અને પ્લોટ — વેચાણ તથા ભાડા માટે.</p>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="filter-card">
+      <input type="text" id="fSearch" placeholder="સર્ચ: સરગાસણ, 2BHK, ID..." />
+      <select id="fType">
+        <option value="">બધા પ્રકાર (Sell/Rent)</option>
+        <option value="Buy/Sell">વેચાણ (Sell)</option>
+        <option value="Rent">ભાડે (Rent)</option>
+      </select>
+      <select id="fCity">
+        <option value="">બધા શહેર</option>
+        <option value="Gandhinagar">ગાંધીનગર</option>
+        <option value="Ahmedabad">અમદાવાદ</option>
+      </select>
+      <select id="fCategory">
+        <option value="">બધી કેટેગરી</option>
+        <option value="Flat / Apartment">ફ્લેટ / એપાર્ટમેન્ટ</option>
+        <option value="Tenament / Villa">ટેનામેન્ટ / વિલા</option>
+        <option value="Shop / Office">દુકાન / ઓફિસ</option>
+        <option value="Plot / Land">પ્લોટ / જમીન</option>
+      </select>
+      <select id="fListedBy">
+        <option value="">Owner / Builder / Broker</option>
+        <option value="Owner">માલિક (Owner)</option>
+        <option value="Builder">બિલ્ડર (Builder)</option>
+        <option value="Broker">બ્રોકર (Broker)</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="count-bar" id="countBar">લોડ થઈ રહ્યું છે... ⏳</div>
+
+  <main class="grid" id="propertyGrid">
+    <div class="empty-state">વેરિફાઈડ પ્રોપર્ટી લોડ થઈ રહી છે...</div>
+  </main>
+
+  <footer class="footer">
+    © 2027 <strong>JivSevak Property</strong> | ગાંધીનગર & અમદાવાદ<br />
+    <span style="font-size:12px;">ડિસ્ક્લેમર: JivSevak Property ફક્ત માહિતી શેર કરવાનું પ્લેટફોર્મ છે. કોઈ પણ સોદા પહેલાં દસ્તાવેજ અને પ્રોપર્ટી જાતે ચકાસી લેવા.</span><br />
+    <span id="contactLinks"></span>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script>
+    const FALLBACK_IMG = "../assets/images/jivsevak-og-banner.png";
+    let allProps = [];
+
+    (function () {
+      const cfg = window.JIVSEVAK_CONFIG || {};
+      const parts = [];
+      if (cfg.SHOW_OFFICIAL_EMAIL !== false && cfg.OFFICIAL_EMAIL) {
+        parts.push(`📧 <a href="mailto:${cfg.OFFICIAL_EMAIL}">${cfg.OFFICIAL_EMAIL}</a>`);
+      }
+      if (cfg.SHOW_OFFICIAL_PHONE === true && cfg.OFFICIAL_PHONE) {
+        parts.push(`📞 <a href="tel:+91${cfg.OFFICIAL_PHONE}">+91 ${cfg.OFFICIAL_PHONE}</a>`);
+      }
+      document.getElementById("contactLinks").innerHTML = parts.join(" &nbsp;|&nbsp; ");
+    })();
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    async function loadProperties() {
+      const apiUrl = (window.JIVSEVAK_CONFIG && window.JIVSEVAK_CONFIG.API_URL) || window.API_URL;
+      const grid = document.getElementById("propertyGrid");
+      const countBar = document.getElementById("countBar");
+
+      try {
+        const res = await fetch(`${apiUrl}?action=getProperties`);
+        const data = await res.json();
+        allProps = (data && data.properties) ? data.properties : [];
+        renderProperties();
+      } catch (err) {
+        countBar.textContent = "લોડ કરવામાં ભૂલ આવી.";
+        grid.innerHTML = `<div class="empty-state">❌ પ્રોપર્ટી લોડ થઈ શકી નથી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.</div>`;
+      }
+    }
+
+    function shareProperty(p) {
+      const text = `🏠 *JivSevak Property* (${p.id})\n` +
+        `📌 ${p.type} | ${p.category} - ${p.bhkSize}\n` +
+        `📍 ${p.area}, ${p.city}\n` +
+        `💰 ${p.price}\n` +
+        `📞 ${p.contactName} (${p.listedBy}): ${p.phone}\n` +
+        `🔗 https://jivsevak.github.io/pages/property.html`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function renderProperties() {
+      const q = document.getElementById("fSearch").value.trim().toLowerCase();
+      const fType = document.getElementById("fType").value;
+      const fCity = document.getElementById("fCity").value;
+      const fCat = document.getElementById("fCategory").value;
+      const fBy = document.getElementById("fListedBy").value;
+
+      const filtered = allProps.filter(p => {
+        if (fType && p.type !== fType) return false;
+        if (fCity && p.city !== fCity) return false;
+        if (fCat && p.category !== fCat) return false;
+        if (fBy && p.listedBy !== fBy) return false;
+        if (q) {
+          const hay = `${p.id} ${p.area} ${p.city} ${p.bhkSize} ${p.category} ${p.contactName} ${p.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("countBar").textContent = `કુલ ${filtered.length} વેરિફાઈડ પ્રોપર્ટી મળી`;
+      const grid = document.getElementById("propertyGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">હાલ આ ફિલ્ટર મુજબ કોઈ પ્રોપર્ટી ઉપલબ્ધ નથી.<br><br><a href="property-add.html" class="btn btn-call" style="display:inline-block;padding:10px 18px;">+ તમારી પ્રોપર્ટી મફતમાં મૂકો</a></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const img = p.photoUrl ? esc(p.photoUrl) : FALLBACK_IMG;
+        const isRent = String(p.type).toLowerCase().includes("rent");
+        const isFeat = String(p.isFeatured).toLowerCase() === "yes";
+        const phone = String(p.phone || "").replace(/\D/g, "");
+        const waMsg = encodeURIComponent(`નમસ્તે, JivSevak Property (${p.id}) - ${p.area}, ${p.city} (${p.price}) વિશે વધુ માહિતી આપશો?`);
+
+        return `
+          <article class="p-card">
+            <div class="p-img-wrap">
+              <img src="${img}" alt="${esc(p.bhkSize)} ${esc(p.category)} in ${esc(p.area)}" onerror="this.src='${FALLBACK_IMG}'" />
+              <span class="p-badge ${isRent ? "rent" : ""}">${isRent ? "ભાડે (Rent)" : "વેચાણ (Sell)"}</span>
+              ${isFeat ? `<span class="p-feat">⭐ Featured</span>` : ""}
+            </div>
+            <div class="p-body">
+              <div class="p-price">${esc(p.price)}</div>
+              ${p.deposit ? `<div class="p-deposit">ડિપોઝિટ: ${esc(p.deposit)}</div>` : ""}
+              <div class="p-title">${esc(p.bhkSize)} ${esc(p.category)}</div>
+              <div class="p-loc">📍 ${esc(p.area)}, ${esc(p.city)}</div>
+              <div class="p-meta">
+                <span class="chip">${esc(p.id)}</span>
+                <span class="chip">${esc(p.listedBy)}</span>
+                <span class="chip">👤 ${esc(p.contactName)}</span>
+              </div>
+              <p class="p-desc">${esc(p.description)}</p>
+              ${(p.videoUrl || p.pdfUrl) ? `
+                <div class="media-links">
+                  ${p.videoUrl ? `<a class="m-btn" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">🎥 વીડિયો જુઓ</a>` : ""}
+                  ${p.pdfUrl ? `<a class="m-btn" href="${esc(p.pdfUrl)}" target="_blank" rel="noopener">📄 PDF / બ્રોશર</a>` : ""}
+                </div>
+              ` : ""}
+              <div class="p-actions">
+                <a class="btn btn-call" href="tel:+91${phone}">📞 Call</a>
+                <a class="btn btn-wa" href="https://wa.me/91${phone}?text=${waMsg}" target="_blank" rel="noopener">💬 WhatsApp</a>
+                <button class="btn btn-share" title="Share on WhatsApp" onclick='shareProperty(${JSON.stringify(p).replace(/'/g, "&apos;")})'>🔗</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    ["fSearch", "fType", "fCity", "fCategory", "fListedBy"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderProperties);
+      document.getElementById(id).addEventListener("change", renderProperties);
+    });
+
+    loadProperties();
+  </script>
+</body>
+</html>
