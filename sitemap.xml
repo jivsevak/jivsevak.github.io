@@ -48,4 +48,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://jivsevak.github.io/pages/property.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://jivsevak.github.io/pages/property-add.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.85</priority>
+  </url>
 </urlset>
